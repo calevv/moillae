@@ -9,6 +9,9 @@ import { useAppStore } from "@/stores/useAppStore";
 import { confirmDialog } from "@/stores/useConfirmStore";
 import { toast } from "@/stores/useToastStore";
 import { useAuthStore } from "@/stores/useAuthStore";
+import GroupPanel from "@/components/GroupPanel";
+import PageHeader from "@/components/PageHeader";
+import PageWithPanel from "@/components/PageWithPanel";
 
 const MAX_NAME = 20;
 type Sheet = "menu" | "rename" | null;
@@ -155,175 +158,233 @@ function GroupPage() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="flex flex-1 flex-col gap-[22px] px-5 pt-3">
-        {/* 상단: 뒤로 가기 + 더보기 */}
-        <div className="flex items-center justify-between">
-          <Link
-            to="/home"
-            aria-label="뒤로 가기"
-            className="-ml-2.5 flex size-11 items-center justify-center"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+      <PageHeader
+        breadcrumb={
+          <>
+            <Link to="/home" className="hover:underline">
+              내 그룹
+            </Link>{" "}
+            /
+          </>
+        }
+        title={group.name}
+        meta={`멤버 ${groupMembers.length}명`}
+        actions={
+          <>
+            <Link
+              to={`/groups/${group.id}/polls/new`}
+              className="flex h-11 items-center gap-1.5 rounded-full bg-coral px-5 text-[15px] font-bold"
             >
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
-          </Link>
-          <button
-            type="button"
-            aria-label="그룹 메뉴"
-            aria-haspopup="dialog"
-            onClick={() => setSheet("menu")}
-            className="-mr-2.5 flex size-11 items-center justify-center"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              {hasPolls ? "새 모임 제안" : "첫 모임 제안하기"}
+            </Link>
+            <button
+              type="button"
+              aria-label="그룹 메뉴"
+              aria-haspopup="dialog"
+              onClick={() => setSheet("menu")}
+              className="flex size-11 items-center justify-center"
             >
-              <circle cx="5.5" cy="12" r="1.7" />
-              <circle cx="12" cy="12" r="1.7" />
-              <circle cx="18.5" cy="12" r="1.7" />
-            </svg>
-          </button>
-        </div>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <circle cx="5.5" cy="12" r="1.7" />
+                <circle cx="12" cy="12" r="1.7" />
+                <circle cx="18.5" cy="12" r="1.7" />
+              </svg>
+            </button>
+          </>
+        }
+      />
 
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">
-            {group.name}
-          </h1>
-          <p className="text-[15px] text-subtext">
-            멤버 {groupMembers.length}명
-          </p>
-        </div>
+      <PageWithPanel
+        panel={<GroupPanel group={group} members={groupMembers} />}
+      >
+        <div className="flex flex-1 flex-col gap-[22px] px-5 pt-3 md:px-8 md:pt-2">
+          {/* 모바일 상단: 뒤로 가기 + 더보기. PC에서는 PC 헤더가 대신해요 */}
+          <div className="flex items-center justify-between md:hidden">
+            <Link
+              to="/home"
+              aria-label="뒤로 가기"
+              className="-ml-2.5 flex size-11 items-center justify-center"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </Link>
+            <button
+              type="button"
+              aria-label="그룹 메뉴"
+              aria-haspopup="dialog"
+              onClick={() => setSheet("menu")}
+              className="-mr-2.5 flex size-11 items-center justify-center"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <circle cx="5.5" cy="12" r="1.7" />
+                <circle cx="12" cy="12" r="1.7" />
+                <circle cx="18.5" cy="12" r="1.7" />
+              </svg>
+            </button>
+          </div>
 
-        {/* 멤버 */}
-        {isAlone ? (
-          <section className="flex flex-col gap-3.5 rounded-3xl bg-peach px-4 py-[18px]">
-            <div className="flex items-center gap-3">
-              <div className="flex shrink-0">
-                <span className="flex size-11 items-center justify-center rounded-full border-2 border-peach bg-white font-bold">
-                  나
-                </span>
+          <div className="flex flex-col gap-1.5 md:hidden">
+            <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">
+              {group.name}
+            </h1>
+            <p className="text-[15px] text-subtext">
+              멤버 {groupMembers.length}명
+            </p>
+          </div>
+
+          {/* 멤버: 1280px 이상에서는 오른쪽 패널이 대신해요 */}
+          {isAlone ? (
+            <section className="flex flex-col gap-3.5 rounded-3xl bg-peach px-4 py-[18px] xl:hidden">
+              <div className="flex items-center gap-3">
+                <div className="flex shrink-0">
+                  <span className="flex size-11 items-center justify-center rounded-full border-2 border-peach bg-white font-bold">
+                    나
+                  </span>
+                  <span
+                    className="-ml-2 flex size-11 items-center justify-center rounded-full border-2 border-dashed border-faint bg-peach"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-[17px] font-extrabold tracking-tight">
+                    친구를 초대해 보세요
+                  </span>
+                  <span className="text-sm text-subtext">
+                    링크를 보내면 바로 참여할 수 있어요.
+                  </span>
+                </div>
+              </div>
+              <CopyInviteButton
+                groupId={group.id}
+                inviteCode={group.inviteCode}
+                variant="dark"
+              />
+            </section>
+          ) : (
+            <section className="flex flex-col gap-3.5 xl:hidden">
+              <ul className="flex flex-wrap gap-2.5">
+                {groupMembers.map((m) => (
+                  <li
+                    key={m.id}
+                    className="flex w-12 flex-col items-center gap-1.5"
+                  >
+                    <span className="flex size-12 items-center justify-center rounded-full bg-cream text-[17px] font-bold">
+                      {m.name.slice(0, 1)}
+                    </span>
+                    <span className="w-full truncate text-center text-[13px] font-medium">
+                      {m.name}
+                    </span>
+                    {m.id === group.ownerId && (
+                      <span className="-mt-0.5 inline-flex h-5 items-center rounded-full border border-plum px-[7px] text-xs font-bold">
+                        방장
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <CopyInviteButton
+                groupId={group.id}
+                inviteCode={group.inviteCode}
+              />
+            </section>
+          )}
+
+          {/* 모임 제안 */}
+          <section className="flex flex-col gap-3">
+            <h2 className="text-xl font-extrabold tracking-tight">모임 제안</h2>
+            {hasPolls ? (
+              groupPolls.map((poll) => (
+                <PollSummaryCard
+                  key={poll.id}
+                  poll={poll}
+                  members={groupMembers}
+                  currentUserId={currentUserId}
+                />
+              ))
+            ) : (
+              <div className="flex flex-col items-center justify-center gap-2.5 rounded-3xl border-[1.5px] border-dashed border-muted-line p-6 text-center">
                 <span
-                  className="-ml-2 flex size-11 items-center justify-center rounded-full border-2 border-dashed border-faint bg-peach"
+                  className="flex size-14 items-center justify-center rounded-full bg-cream"
                   aria-hidden="true"
                 >
                   <svg
-                    width="18"
-                    height="18"
+                    width="26"
+                    height="26"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.2"
+                    strokeWidth="2"
                     strokeLinecap="round"
-                    aria-hidden="true"
+                    strokeLinejoin="round"
                   >
-                    <path d="M12 5v14M5 12h14" />
+                    <rect x="4" y="5.5" width="16" height="14" rx="3" />
+                    <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
                   </svg>
                 </span>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[17px] font-extrabold tracking-tight">
-                  친구를 초대해 보세요
+                <span className="text-lg font-extrabold tracking-tight">
+                  아직 모임 제안이 없어요
                 </span>
-                <span className="text-sm text-subtext">
-                  링크를 보내면 바로 참여할 수 있어요.
+                <span className="text-sm leading-relaxed text-subtext">
+                  후보 시간을 여러 개 올리면
+                  <br />
+                  친구들이 가능한 시간에 투표해요.
                 </span>
               </div>
-            </div>
-            <CopyInviteButton
-              groupId={group.id}
-              inviteCode={group.inviteCode}
-              variant="dark"
-            />
+            )}
           </section>
-        ) : (
-          <section className="flex flex-col gap-3.5">
-            <ul className="flex flex-wrap gap-2.5">
-              {groupMembers.map((m) => (
-                <li
-                  key={m.id}
-                  className="flex w-12 flex-col items-center gap-1.5"
-                >
-                  <span className="flex size-12 items-center justify-center rounded-full bg-cream text-[17px] font-bold">
-                    {m.name.slice(0, 1)}
-                  </span>
-                  <span className="w-full truncate text-center text-[13px] font-medium">
-                    {m.name}
-                  </span>
-                  {m.id === group.ownerId && (
-                    <span className="-mt-0.5 inline-flex h-5 items-center rounded-full border border-plum px-[7px] text-xs font-bold">
-                      방장
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <CopyInviteButton
-              groupId={group.id}
-              inviteCode={group.inviteCode}
-            />
-          </section>
-        )}
+        </div>
+      </PageWithPanel>
 
-        {/* 모임 제안 */}
-        <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-extrabold tracking-tight">모임 제안</h2>
-          {hasPolls ? (
-            groupPolls.map((poll) => (
-              <PollSummaryCard
-                key={poll.id}
-                poll={poll}
-                members={groupMembers}
-                currentUserId={currentUserId}
-              />
-            ))
-          ) : (
-            <div className="flex flex-col items-center justify-center gap-2.5 rounded-3xl border-[1.5px] border-dashed border-muted-line p-6 text-center">
-              <span
-                className="flex size-14 items-center justify-center rounded-full bg-cream"
-                aria-hidden="true"
-              >
-                <svg
-                  width="26"
-                  height="26"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="4" y="5.5" width="16" height="14" rx="3" />
-                  <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
-                </svg>
-              </span>
-              <span className="text-lg font-extrabold tracking-tight">
-                아직 모임 제안이 없어요
-              </span>
-              <span className="text-sm leading-relaxed text-subtext">
-                후보 시간을 여러 개 올리면
-                <br />
-                친구들이 가능한 시간에 투표해요.
-              </span>
-            </div>
-          )}
-        </section>
-      </div>
-
-      {/* 하단 고정 버튼 (탭 바로 위) */}
-      <div className="sticky bottom-tab-bar mt-4 bg-white px-5 py-3 border-t border-line">
+      {/* 하단 고정 버튼 (모바일). PC에서는 PC 헤더의 버튼이 대신해요 */}
+      <div className="sticky bottom-tab-bar mt-4 border-t border-line bg-white px-5 py-3 md:hidden">
         <Link
           to={`/groups/${group.id}/polls/new`}
           className="flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-coral text-[17px] font-bold"
