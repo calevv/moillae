@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import NotificationBell from "@/components/NotificationBell";
+import NotificationMenu from "@/components/NotificationMenu";
 
 type PageHeaderProps = {
   title: ReactNode;
@@ -32,7 +32,7 @@ export default function PageHeader({
       </div>
       <div className="flex shrink-0 items-center gap-3">
         {actions}
-        <NotificationBell />
+        <NotificationMenu />
       </div>
     </header>
   );

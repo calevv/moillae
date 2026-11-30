@@ -45,6 +45,14 @@
   animation: fade-in 200ms ease-out;
 }
 
+/* PC(768px 이상): 가운데 창이라 살짝 커지며 나타나기.
+   위의 sheet-up과 선택자가 같아서, 반드시 위 규칙보다 뒤에 있어야 이겨요 */
+@media (width >= 48rem) {
+  .confirm-sheet[open] {
+    animation: dialog-in 160ms ease-out;
+  }
+}
+
 /* 토스트: 살짝 올라오며 나타나기 */
 .toast-item {
   animation: toast-in 180ms ease-out;
@@ -56,6 +64,16 @@
   }
   to {
     transform: translateY(0);
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 @keyframes fade-in {
@@ -77,7 +95,7 @@
   }
 }
 
-/* 움직임 줄이기 설정을 켠 사용자에게는 애니메이션 끄기 */
+/* 움직임 줄이기 설정을 켠 사용자에게는 애니메이션 끄기 (맨 뒤에 있어야 위의 규칙들을 이겨요) */
 @media (prefers-reduced-motion: reduce) {
   .confirm-sheet[open],
   .confirm-sheet[open]::backdrop,
