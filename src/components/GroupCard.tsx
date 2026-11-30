@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import type { Group, Member, Poll } from "@/types/poll";
 import { formatDate } from "@/utils/date";
-import { needsMyResponse } from "@/utils/poll";
+import { summarizeGroupPolls } from "@/utils/poll";
 
 type GroupCardProps = {
   group: Group;
@@ -18,17 +18,9 @@ export default function GroupCard({
   polls,
   currentUserId,
 }: GroupCardProps) {
-  const needsCount = polls.filter((p) =>
-    needsMyResponse(p, currentUserId),
-  ).length;
-
-  // 대표로 보여 줄 모임: 투표 중인 것 먼저, 없으면 확정된 것
-  const featured =
-    polls.find((p) => !p.confirmedOptionId) ??
-    polls.find((p) => p.confirmedOptionId);
-
-  const confirmed = featured?.options.find(
-    (o) => o.id === featured.confirmedOptionId,
+  const { needsCount, featured, confirmed } = summarizeGroupPolls(
+    polls,
+    currentUserId,
   );
 
   // 아바타는 앞의 4명만, 나머지는 +N
