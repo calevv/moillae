@@ -304,13 +304,13 @@ src/
 ├─ api/          Supabase 요청 (화면은 이 안쪽을 몰라도 됨)
 ├─ components/   화면 조각 (후보 카드, 하단 탭, 확인창, 설치 배너, 알림 목록 등)
 ├─ data/         데모 모드용 더미 데이터
-├─ hooks/        useCurrentUser, useNextPath, useHolidays, useRealtimeSync, usePushSync, useNotificationSync
+├─ hooks/        useCurrentUser, useNextPath, useHolidays, useRealtimeSync, usePushSync, useNotificationSync, useNotifications
 ├─ layouts/      RootLayout, RequireAuth, TabLayout
 ├─ lib/          Supabase 클라이언트
 ├─ pages/        화면
 ├─ stores/       Zustand 스토어 (앱 데이터, 로그인, 알림, 공휴일, 설치, 확인창, 토스트)
 ├─ types/        타입 (database.ts는 자동 생성)
-└─ utils/        날짜, 달력, 공휴일, 기기 판별, 푸시 구독, 알림 문구, next 주소 검사
+└─ utils/        날짜, 달력, 공휴일, 기기 판별, 푸시 구독, 알림 문구, 스크롤 잠금, next 주소 검사
 
 public/
 └─ push-sw.js    푸시 수신과 알림 클릭 처리 (서비스 워커에 포함)
