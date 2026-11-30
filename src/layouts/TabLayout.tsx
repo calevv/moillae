@@ -9,6 +9,8 @@ const PC_READY: ((path: string) => boolean)[] = [
   // 그룹 상세 /groups/그룹id (투표 화면 /groups/id/polls/...는 아직)
   (path) => /^\/groups\/[^/]+$/.test(path),
   (path) => path === "/calendar",
+  // 투표 화면 /groups/그룹id/polls/투표id
+  (path) => /^\/groups\/[^/]+\/polls\/[^/]+$/.test(path),
 ];
 
 // 탭이 있는 화면들의 공통 틀

@@ -40,3 +40,10 @@ export function summarizeGroupPolls(polls: Poll[], currentUserId: string) {
 
   return { needsCount, featured, confirmed };
 }
+
+// 후보 중 하나라도 응답한 멤버 수 (투표 화면의 "아직 응답하지 않은 멤버"와 같은 기준)
+export function countResponded(poll: Poll, memberIds: string[]) {
+  return memberIds.filter((id) =>
+    poll.options.some((o) => (o.responses[id] ?? "pending") !== "pending"),
+  ).length;
+}

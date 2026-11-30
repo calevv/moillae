@@ -9,6 +9,8 @@ import ConfirmedPoll from "@/components/ConfirmedPoll";
 import { confirmDialog } from "@/stores/useConfirmStore";
 import { toast } from "@/stores/useToastStore";
 import { formatDateLong, formatTime } from "@/utils/date";
+import PageHeader from "@/components/PageHeader";
+import PollTable from "@/components/PollTable";
 
 function PollPage() {
   const { pollId } = useParams();
@@ -67,91 +69,137 @@ function PollView({ poll }: { poll: Poll }) {
     options.every((o) => (o.responses[m.id] ?? "pending") === "pending"),
   );
 
+  const recommendedIds = new Set(
+    options
+      .filter((o) => maxYes > 0 && countYes(o, pollMembers) === maxYes)
+      .map((o) => o.id),
+  );
+
   return (
-    <div className="flex flex-1 flex-col gap-5 px-5 pt-3 pb-10">
-      <div className="flex items-center justify-between">
-        <Link
-          to={`/groups/${poll.groupId}`}
-          aria-label="뒤로 가기"
-          className="-ml-2.5 flex size-11 items-center justify-center"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </Link>
-        {isHost && (
-          <span className="inline-flex h-7 items-center rounded-full bg-cream px-3 text-[13px] font-bold text-subtext">
-            내가 만든 모임
-          </span>
-        )}
-      </div>
+    <div className="flex flex-1 flex-col">
+      <PageHeader
+        breadcrumb={
+          <>
+            <Link to="/home" className="hover:underline">
+              내 그룹
+            </Link>{" "}
+            /{" "}
+            <Link to={`/groups/${poll.groupId}`} className="hover:underline">
+              {group?.name}
+            </Link>{" "}
+            /
+          </>
+        }
+        title={poll.title}
+        meta={`후보 ${options.length}개 · 멤버 ${pollMembers.length}명`}
+        actions={
+          isHost && (
+            <span className="inline-flex h-7 items-center rounded-full bg-cream px-3 text-[13px] font-bold text-subtext">
+              내가 만든 모임
+            </span>
+          )
+        }
+      />
 
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">
-          {poll.title}
-        </h1>
-        <p className="text-[15px] text-subtext">
-          {group?.name} · 후보 {options.length}개 · 멤버 {pollMembers.length}명
-        </p>
-      </div>
-
-      {notResponded.length > 0 && (
-        <div className="flex items-center gap-2.5 rounded-2xl bg-cream px-3.5 py-3 text-sm text-subtext">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+      <div className="flex flex-1 flex-col gap-5 px-5 pt-3 pb-10 md:px-8 md:pt-2">
+        {/* 모바일 상단. PC에서는 PC 헤더가 대신해요 */}
+        <div className="flex items-center justify-between md:hidden">
+          <Link
+            to={`/groups/${poll.groupId}`}
+            aria-label="뒤로 가기"
+            className="-ml-2.5 flex size-11 items-center justify-center"
           >
-            <circle cx="12" cy="12" r="8.5" />
-            <path d="M12 7.5V12l3 2" />
-          </svg>
-          <span>
-            아직 응답하지 않은 멤버가 있어요 ·{" "}
-            <b className="text-plum">
-              {notResponded.map((m) => m.name).join(", ")}
-            </b>
-          </span>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </Link>
+          {isHost && (
+            <span className="inline-flex h-7 items-center rounded-full bg-cream px-3 text-[13px] font-bold text-subtext">
+              내가 만든 모임
+            </span>
+          )}
         </div>
-      )}
 
-      <div className="flex flex-col gap-3.5">
-        {options.map((option) => (
-          <CandidateCard
-            key={option.id}
-            option={option}
+        <div className="flex flex-col gap-1.5 md:hidden">
+          <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">
+            {poll.title}
+          </h1>
+          <p className="text-[15px] text-subtext">
+            {group?.name} · 후보 {options.length}개 · 멤버 {pollMembers.length}
+            명
+          </p>
+        </div>
+
+        {notResponded.length > 0 && (
+          <div className="flex items-center gap-2.5 rounded-2xl bg-cream px-3.5 py-3 text-sm text-subtext">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7.5V12l3 2" />
+            </svg>
+            <span>
+              아직 응답하지 않은 멤버가 있어요 ·{" "}
+              <b className="text-plum">
+                {notResponded.map((m) => m.name).join(", ")}
+              </b>
+            </span>
+          </div>
+        )}
+
+        {/* 모바일: 후보 카드 */}
+        <div className="flex flex-col gap-3.5 md:hidden">
+          {options.map((option) => (
+            <CandidateCard
+              key={option.id}
+              option={option}
+              members={pollMembers}
+              currentUserId={currentUserId}
+              isRecommended={recommendedIds.has(option.id)}
+              isHost={isHost}
+              onRespond={(value) => handleRespond(option.id, value)}
+              onConfirm={() => handleConfirm(option.id)}
+            />
+          ))}
+        </div>
+
+        {/* PC: 표 */}
+        <div className="hidden md:block">
+          <PollTable
+            options={options}
             members={pollMembers}
             currentUserId={currentUserId}
-            isRecommended={
-              maxYes > 0 && countYes(option, pollMembers) === maxYes
-            }
+            recommendedIds={recommendedIds}
             isHost={isHost}
-            onRespond={(value) => handleRespond(option.id, value)}
-            onConfirm={() => handleConfirm(option.id)}
+            onRespond={handleRespond}
+            onConfirm={(optionId) => void handleConfirm(optionId)}
           />
-        ))}
-      </div>
+        </div>
 
-      {!isHost && (
-        <p className="text-center text-sm text-faint">
-          시간 확정은 모임을 만든 사람만 할 수 있어요.
-        </p>
-      )}
+        {!isHost && (
+          <p className="text-center text-sm text-faint">
+            시간 확정은 모임을 만든 사람만 할 수 있어요.
+          </p>
+        )}
+      </div>
     </div>
   );
 }
