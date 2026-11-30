@@ -1,25 +1,17 @@
 import { Link } from "react-router";
 import GroupCard from "@/components/GroupCard";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { useGroups, useMemberMap, usePolls } from "@/stores/selectors";
-import { needsMyResponse } from "@/utils/poll";
+import { useMemberMap, usePolls } from "@/stores/selectors";
+import { useMyGroups } from "@/hooks/useMyGroups";
 import InstallBanner from "@/components/InstallBanner";
 import NotificationBell from "@/components/NotificationBell";
 
 function HomePage() {
   const currentUserId = useCurrentUser();
-  const groups = useGroups();
   const polls = usePolls();
   const memberMap = useMemberMap();
 
-  // 내가 속한 그룹만
-  const myGroups = groups.filter((g) => g.memberIds.includes(currentUserId));
-  const myGroupIds = new Set(myGroups.map((g) => g.id));
-
-  // 내 그룹의 투표 중 내 응답이 필요한 것
-  const pendingPolls = polls.filter(
-    (p) => myGroupIds.has(p.groupId) && needsMyResponse(p, currentUserId),
-  );
+  const { myGroups, pendingPolls } = useMyGroups();
   const firstPending = pendingPolls[0];
 
   return (
