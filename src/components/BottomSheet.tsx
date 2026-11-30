@@ -44,13 +44,13 @@ export default function BottomSheet({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="confirm-sheet mx-auto mt-auto mb-0 w-full max-w-[390px] rounded-t-2xl border-0 bg-white p-0 text-plum shadow-[0_-4px_16px_rgba(54,23,43,0.12)] backdrop:bg-plum/55"
+      className="confirm-sheet mx-auto mt-auto mb-0 w-full max-w-[390px] rounded-t-2xl border-0 bg-white p-0 text-plum shadow-[0_-4px_16px_rgba(54,23,43,0.12)] backdrop:bg-plum/55 md:mb-auto md:max-w-[420px] md:rounded-2xl md:shadow-[0_8px_32px_rgba(54,23,43,0.2)]"
     >
       {open && (
-        <div className="rounded-t-2xl border-t border-line px-5 pt-2 pb-7">
+        <div className="rounded-t-2xl border-t border-line px-5 pt-2 pb-7 md:rounded-2xl md:border-t-0 md:p-6">
           <div
             aria-hidden="true"
-            className="mx-auto mb-5 h-1 w-9 rounded-full bg-line"
+            className="mx-auto mb-5 h-1 w-9 rounded-full bg-line md:hidden"
           />
           {children}
         </div>
