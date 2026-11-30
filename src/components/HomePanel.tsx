@@ -8,6 +8,7 @@ import {
   getUpcomingEvents,
   todayKey,
 } from "@/utils/calendar";
+import { countResponded } from "@/utils/poll";
 
 // 홈 오른쪽 패널(1280px 이상): 응답이 필요해요 + 다가오는 모임
 export default function HomePanel() {
@@ -16,7 +17,7 @@ export default function HomePanel() {
   const today = todayKey();
 
   const myGroupIds = new Set(myGroups.map((g) => g.id));
-  const groupNames = new Map(myGroups.map((g) => [g.id, g.name]));
+  const groupById = new Map(myGroups.map((g) => [g.id, g]));
   // 달력과 같은 계산을 내 그룹 전체에
   const events = buildEvents(
     polls.filter((p) => myGroupIds.has(p.groupId)),
@@ -44,26 +45,32 @@ export default function HomePanel() {
           </p>
         ) : (
           <ul>
-            {pendingPolls.map((p) => (
-              <li key={p.id}>
-                <Link
-                  to={`/groups/${p.groupId}/polls/${p.id}`}
-                  className="flex min-h-16 items-center gap-3 border-t border-line py-2"
-                >
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="truncate text-[15px] font-bold">
-                      {p.title}
+            {pendingPolls.map((p) => {
+              const group = groupById.get(p.groupId);
+              const memberIds = group?.memberIds ?? [];
+              return (
+                <li key={p.id}>
+                  <Link
+                    to={`/groups/${p.groupId}/polls/${p.id}`}
+                    className="flex min-h-16 items-center gap-3 border-t border-line py-2"
+                  >
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="truncate text-[15px] font-bold">
+                        {p.title}
+                      </span>
+                      <span className="truncate text-[13px] text-subtext">
+                        {group?.name} · 후보 {p.options.length}개 ·
+                        {memberIds.length}명 중 {countResponded(p, memberIds)}명
+                        응답
+                      </span>
                     </span>
-                    <span className="truncate text-[13px] text-subtext">
-                      {groupNames.get(p.groupId)} · 후보 {p.options.length}개
+                    <span className="shrink-0 text-sm font-bold underline underline-offset-[3px]">
+                      응답하기
                     </span>
-                  </span>
-                  <span className="shrink-0 text-sm font-bold underline underline-offset-[3px]">
-                    응답하기
-                  </span>
-                </Link>
-              </li>
-            ))}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
