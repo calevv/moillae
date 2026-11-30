@@ -23,6 +23,14 @@
   --spacing-tab-bar: 68px; /* 하단 탭 높이 */
 }
 
+/* md(768px) 이상은 하단 탭이 없어서 탭 높이를 0으로.
+   하단에 붙는 바(bottom-tab-bar)와 토스트가 화면 맨 아래로 내려와요 */
+@media (width >= 48rem) {
+  :root {
+    --spacing-tab-bar: 0px;
+  }
+}
+
 @layer base {
   body {
     @apply bg-white md:bg-cream;
