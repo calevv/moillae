@@ -22,3 +22,21 @@ export function needsMyResponse(poll: Poll, userId: string): boolean {
     (o) => (o.responses[userId] ?? "pending") === "pending",
   );
 }
+
+// 그룹 카드(모바일)와 그룹 줄(PC)이 같이 쓰는 요약
+export function summarizeGroupPolls(polls: Poll[], currentUserId: string) {
+  const needsCount = polls.filter((p) =>
+    needsMyResponse(p, currentUserId),
+  ).length;
+
+  // 대표로 보여 줄 모임: 투표 중인 것 먼저, 없으면 확정된 것
+  const featured =
+    polls.find((p) => !p.confirmedOptionId) ??
+    polls.find((p) => p.confirmedOptionId);
+
+  const confirmed = featured?.options.find(
+    (o) => o.id === featured.confirmedOptionId,
+  );
+
+  return { needsCount, featured, confirmed };
+}
