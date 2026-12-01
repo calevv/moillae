@@ -7,6 +7,8 @@ import { getInstallContext } from "@/utils/device";
 import { Link, useNavigate } from "react-router";
 import PushSetting from "@/components/PushSetting";
 import { useGroups, useMemberMap } from "@/stores/selectors";
+import PageContainer from "@/components/PageContainer";
+import PageHeader from "@/components/PageHeader";
 
 const MAX_NAME = 20;
 
@@ -131,184 +133,192 @@ function ProfilePage() {
   }
 
   return (
-    <div className="flex flex-1 flex-col px-5 pt-5 pb-10">
-      {/* 머리 */}
-      <div className="flex flex-col gap-5">
-        <div className="flex h-11 items-center gap-2">
-          <svg width="32" height="26" viewBox="0 0 40 32" aria-hidden="true">
-            <circle cx="14" cy="16" r="13" className="fill-coral" />
-            <circle
-              cx="26"
-              cy="16"
-              r="13"
-              className="fill-plum"
-              fillOpacity="0.88"
-            />
-          </svg>
-          <span className="text-xl font-extrabold tracking-tight">모일래</span>
-        </div>
-        <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">
-          내 정보
-        </h1>
-      </div>
+    <PageContainer>
+      <PageHeader title="내 정보" />
 
-      {status === "demo" ? (
-        /* 둘러보기(데모) 중 */
-        <section className="mt-7 border-y border-line py-5">
-          <p className="text-[17px] font-bold">둘러보기 중이에요</p>
-          <p className="mt-1 text-sm leading-relaxed text-subtext">
-            로그인하면 내 이름으로 모임을 만들고 친구를 초대할 수 있어요.
-          </p>
-          <button
-            type="button"
-            onClick={() => void signOut()}
-            className="mt-5 h-[54px] w-full rounded-full bg-coral text-[17px] font-bold"
-          >
-            로그인하기
-          </button>
-        </section>
-      ) : (
-        <div className="mt-7 flex flex-col">
-          {/* 이름 */}
-          <section className="border-t border-line py-5">
-            {editing ? (
-              <form onSubmit={handleSave} noValidate>
-                <label
-                  htmlFor="profile-name"
-                  className="block text-sm font-bold"
-                >
-                  이름
-                </label>
-                <input
-                  ref={inputRef}
-                  id="profile-name"
-                  type="text"
-                  value={draft}
-                  maxLength={MAX_NAME}
-                  onChange={(e) => {
-                    setDraft(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  aria-invalid={error ? true : undefined}
-                  aria-describedby="profile-name-msg"
-                  className={`mt-2 h-[52px] w-full rounded-xl border-[1.5px] bg-white px-3.5 text-base font-medium outline-none ${
-                    error ? "border-holiday-text" : "border-plum"
-                  }`}
-                />
-                <div className="mt-2 flex items-start justify-between gap-3 text-[13px] leading-normal">
-                  <p
-                    id="profile-name-msg"
-                    role={error ? "alert" : undefined}
-                    className={
-                      error ? "font-bold text-holiday-text" : "text-subtext"
-                    }
+      {/* PC: 설정 화면이라 본문은 560px(+좌우 여백)까지만 */}
+      <div className="flex flex-1 flex-col px-5 pt-5 pb-10 md:w-full md:max-w-[624px] md:px-8 md:pt-2">
+        {/* 머리 (모바일). PC에서는 로고가 왼쪽 메뉴에, 제목은 PC 헤더에 있어요 */}
+        <div className="flex flex-col gap-5 md:hidden">
+          <div className="flex h-11 items-center gap-2">
+            <svg width="32" height="26" viewBox="0 0 40 32" aria-hidden="true">
+              <circle cx="14" cy="16" r="13" className="fill-coral" />
+              <circle
+                cx="26"
+                cy="16"
+                r="13"
+                className="fill-plum"
+                fillOpacity="0.88"
+              />
+            </svg>
+            <span className="text-xl font-extrabold tracking-tight">
+              모일래
+            </span>
+          </div>
+          <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">
+            내 정보
+          </h1>
+        </div>
+
+        {status === "demo" ? (
+          /* 둘러보기(데모) 중 */
+          <section className="mt-7 border-y border-line py-5 md:mt-0">
+            <p className="text-[17px] font-bold">둘러보기 중이에요</p>
+            <p className="mt-1 text-sm leading-relaxed text-subtext">
+              로그인하면 내 이름으로 모임을 만들고 친구를 초대할 수 있어요.
+            </p>
+            <button
+              type="button"
+              onClick={() => void signOut()}
+              className="mt-5 h-[54px] w-full rounded-full bg-coral text-[17px] font-bold md:h-11 md:w-auto md:px-8 md:text-[15px]"
+            >
+              로그인하기
+            </button>
+          </section>
+        ) : (
+          <div className="mt-7 flex flex-col md:mt-0">
+            {/* 이름 */}
+            <section className="border-t border-line py-5">
+              {editing ? (
+                <form onSubmit={handleSave} noValidate>
+                  <label
+                    htmlFor="profile-name"
+                    className="block text-sm font-bold"
                   >
-                    {error ?? "모임에서 친구들에게 보이는 이름이에요."}
-                  </p>
-                  <span className="shrink-0 text-subtext">
-                    {draft.length}/{MAX_NAME}
-                  </span>
-                </div>
-                <div className="mt-5 flex gap-2">
-                  <button
-                    type="button"
-                    onClick={cancelEdit}
-                    className="h-12 flex-1 rounded-full border-[1.5px] border-plum bg-white text-[15px] font-bold"
-                  >
-                    취소
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={saving}
-                    className="h-12 flex-1 rounded-full bg-coral text-[15px] font-bold disabled:opacity-60"
-                  >
-                    {saving ? "저장하는 중…" : "저장"}
-                  </button>
-                </div>
-              </form>
-            ) : (
-              <>
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="text-[13px] font-medium text-subtext">
-                      이름
-                    </span>
-                    <span className="truncate text-lg font-bold tracking-tight">
-                      {profile?.displayName}
+                    이름
+                  </label>
+                  <input
+                    ref={inputRef}
+                    id="profile-name"
+                    type="text"
+                    value={draft}
+                    maxLength={MAX_NAME}
+                    onChange={(e) => {
+                      setDraft(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    aria-invalid={error ? true : undefined}
+                    aria-describedby="profile-name-msg"
+                    className={`mt-2 h-[52px] w-full rounded-xl border-[1.5px] bg-white px-3.5 text-base font-medium outline-none ${
+                      error ? "border-holiday-text" : "border-plum"
+                    }`}
+                  />
+                  <div className="mt-2 flex items-start justify-between gap-3 text-[13px] leading-normal">
+                    <p
+                      id="profile-name-msg"
+                      role={error ? "alert" : undefined}
+                      className={
+                        error ? "font-bold text-holiday-text" : "text-subtext"
+                      }
+                    >
+                      {error ?? "모임에서 친구들에게 보이는 이름이에요."}
+                    </p>
+                    <span className="shrink-0 text-subtext">
+                      {draft.length}/{MAX_NAME}
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={startEdit}
-                    className="h-11 shrink-0 rounded-full border-[1.5px] border-plum bg-white px-[18px] text-sm font-bold"
-                  >
-                    이름 바꾸기
-                  </button>
-                </div>
-                <p className="mt-2 text-[13px] leading-normal text-subtext">
-                  모임에서 친구들에게 보이는 이름이에요.
-                </p>
-              </>
-            )}
-          </section>
-          {/* 이메일 */}
-          <section className="border-y border-line py-5">
-            <div className="flex flex-col gap-0.5">
-              <span className="text-[13px] font-medium text-subtext">
-                이메일
-              </span>
-              <span className="text-base font-medium break-all">{email}</span>
-            </div>
-            <p className="mt-2 text-[13px] leading-normal text-subtext">
-              이메일은 바꿀 수 없어요.
-            </p>
-          </section>
-          <PushSetting />
-          {getInstallContext().isStandalone ? (
-            <div className="flex h-14 items-center justify-between border-b border-line text-base font-medium">
-              앱으로 설치하기
-              <span className="text-sm text-subtext">설치됨</span>
-            </div>
-          ) : (
-            <Link
-              to="/install"
-              className="flex h-14 items-center justify-between border-b border-line text-base font-medium"
-            >
-              앱으로 설치하기
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="text-subtext"
+                  <div className="mt-5 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={cancelEdit}
+                      className="h-12 flex-1 rounded-full border-[1.5px] border-plum bg-white text-[15px] font-bold"
+                    >
+                      취소
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={saving}
+                      className="h-12 flex-1 rounded-full bg-coral text-[15px] font-bold disabled:opacity-60"
+                    >
+                      {saving ? "저장하는 중…" : "저장"}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 flex-col gap-0.5">
+                      <span className="text-[13px] font-medium text-subtext">
+                        이름
+                      </span>
+                      <span className="truncate text-lg font-bold tracking-tight">
+                        {profile?.displayName}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={startEdit}
+                      className="h-11 shrink-0 rounded-full border-[1.5px] border-plum bg-white px-[18px] text-sm font-bold"
+                    >
+                      이름 바꾸기
+                    </button>
+                  </div>
+                  <p className="mt-2 text-[13px] leading-normal text-subtext">
+                    모임에서 친구들에게 보이는 이름이에요.
+                  </p>
+                </>
+              )}
+            </section>
+            {/* 이메일 */}
+            <section className="border-y border-line py-5">
+              <div className="flex flex-col gap-0.5">
+                <span className="text-[13px] font-medium text-subtext">
+                  이메일
+                </span>
+                <span className="text-base font-medium break-all">{email}</span>
+              </div>
+              <p className="mt-2 text-[13px] leading-normal text-subtext">
+                이메일은 바꿀 수 없어요.
+              </p>
+            </section>
+            <PushSetting />
+            {getInstallContext().isStandalone ? (
+              <div className="flex h-14 items-center justify-between border-b border-line text-base font-medium">
+                앱으로 설치하기
+                <span className="text-sm text-subtext">설치됨</span>
+              </div>
+            ) : (
+              <Link
+                to="/install"
+                className="flex h-14 items-center justify-between border-b border-line text-base font-medium"
               >
-                <path d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          )}
-          <button
-            type="button"
-            onClick={() => void handleLogout()}
-            className="mt-8 h-[54px] w-full rounded-full border-[1.5px] border-plum bg-white text-[17px] font-bold"
-          >
-            로그아웃
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleDeleteAccount()}
-            disabled={deleting}
-            className="mt-4 min-h-11 self-center px-2 text-sm text-subtext underline underline-offset-4 disabled:opacity-60"
-          >
-            {deleting ? "탈퇴하는 중…" : "회원 탈퇴"}
-          </button>
-        </div>
-      )}
-    </div>
+                앱으로 설치하기
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="text-subtext"
+                >
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            )}
+            {/* PC: 꽉 찬 버튼 대신 글자만큼, 다른 PC 버튼과 같은 44px */}
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              className="mt-8 h-[54px] w-full rounded-full border-[1.5px] border-plum bg-white text-[17px] font-bold md:h-11 md:w-auto md:self-start md:px-8 md:text-[15px]"
+            >
+              로그아웃
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleDeleteAccount()}
+              disabled={deleting}
+              className="mt-4 min-h-11 self-center px-2 text-sm text-subtext underline underline-offset-4 disabled:opacity-60 md:self-start"
+            >
+              {deleting ? "탈퇴하는 중…" : "회원 탈퇴"}
+            </button>
+          </div>
+        )}
+      </div>
+    </PageContainer>
   );
 }
 
