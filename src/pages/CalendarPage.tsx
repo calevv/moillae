@@ -16,6 +16,7 @@ import {
 } from "@/utils/calendar";
 import { formatDateLong } from "@/utils/date";
 import { useHolidays } from "@/hooks/useHolidays";
+import PageContainer from "@/components/PageContainer";
 
 // PC 날짜 칸에 이름으로 보여 줄 일정 수. 넘으면 +N
 const MAX_CELL_EVENTS = 2;
@@ -285,7 +286,7 @@ function CalendarPage() {
   }
 
   return (
-    <div className="flex flex-1 flex-col">
+    <PageContainer wide>
       <PageHeader
         title={
           // 달마다 글자 폭이 달라도 화살표가 움직이지 않게, 가장 긴 "YYYY년 12월" 폭을 미리 잡아 둬요
@@ -531,7 +532,7 @@ function CalendarPage() {
           />
         </div>
       </PageWithPanel>
-    </div>
+    </PageContainer>
   );
 }
 

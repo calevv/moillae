@@ -12,6 +12,7 @@ import { useAuthStore } from "@/stores/useAuthStore";
 import GroupPanel from "@/components/GroupPanel";
 import PageHeader from "@/components/PageHeader";
 import PageWithPanel from "@/components/PageWithPanel";
+import PageContainer from "@/components/PageContainer";
 
 const MAX_NAME = 20;
 type Sheet = "menu" | "rename" | null;
@@ -157,7 +158,7 @@ function GroupPage() {
   };
 
   return (
-    <div className="flex flex-1 flex-col">
+    <PageContainer wide>
       <PageHeader
         breadcrumb={
           <>
@@ -528,7 +529,7 @@ function GroupPage() {
           </form>
         )}
       </BottomSheet>
-    </div>
+    </PageContainer>
   );
 }
 

@@ -9,6 +9,7 @@ import PageWithPanel from "@/components/PageWithPanel";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useMyGroups } from "@/hooks/useMyGroups";
 import { useMemberMap, usePolls } from "@/stores/selectors";
+import PageContainer from "@/components/PageContainer";
 
 function PlusIcon({ size = 20 }: { size?: number }) {
   return (
@@ -37,7 +38,7 @@ function HomePage() {
   const hasGroups = myGroups.length > 0;
 
   return (
-    <div className="flex flex-1 flex-col">
+    <PageContainer wide>
       <PageHeader
         title="내 그룹"
         actions={
@@ -237,7 +238,7 @@ function HomePage() {
           </Link>
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 }
 

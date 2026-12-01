@@ -8,6 +8,7 @@ import type { Member, Poll, TimeOption } from "@/types/poll";
 import { formatDate, formatDateLong, formatTime } from "@/utils/date";
 import { countYes } from "@/utils/poll";
 import { useHolidays } from "@/hooks/useHolidays";
+import PageContainer from "@/components/PageContainer";
 
 type MemberResponsesProps = {
   titleId: string; // 본문과 패널에 두 번 그려져서 id를 따로 받아요
@@ -80,7 +81,7 @@ export default function ConfirmedPoll({ poll }: { poll: Poll }) {
   );
 
   return (
-    <div className="flex flex-1 flex-col">
+    <PageContainer wide>
       <PageHeader
         breadcrumb={
           <>
@@ -227,6 +228,6 @@ export default function ConfirmedPoll({ poll }: { poll: Poll }) {
           </div>
         </div>
       </PageWithPanel>
-    </div>
+    </PageContainer>
   );
 }
