@@ -287,8 +287,21 @@ function CalendarPage() {
   return (
     <div className="flex flex-1 flex-col">
       <PageHeader
-        title={`${view.year}년 ${view.month}월`}
-        actions={<MonthNav onMove={moveMonth} />}
+        title={
+          // 달마다 글자 폭이 달라도 화살표가 움직이지 않게, 가장 긴 "YYYY년 12월" 폭을 미리 잡아 둬요
+          <span className="inline-grid tabular-nums">
+            <span
+              aria-hidden="true"
+              className="invisible col-start-1 row-start-1"
+            >
+              {view.year}년 12월
+            </span>
+            <span className="col-start-1 row-start-1">
+              {view.year}년 {view.month}월
+            </span>
+          </span>
+        }
+        titleAside={<MonthNav onMove={moveMonth} />}
       />
 
       <PageWithPanel
