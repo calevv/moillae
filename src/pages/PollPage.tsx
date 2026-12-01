@@ -11,6 +11,7 @@ import { toast } from "@/stores/useToastStore";
 import { formatDateLong, formatTime } from "@/utils/date";
 import PageHeader from "@/components/PageHeader";
 import PollTable from "@/components/PollTable";
+import PageContainer from "@/components/PageContainer";
 
 function PollPage() {
   const { pollId } = useParams();
@@ -75,8 +76,11 @@ function PollView({ poll }: { poll: Poll }) {
       .map((o) => o.id),
   );
 
+  // 하나라도 응답한 멤버 수 (헤더 "6명 중 5명 응답")
+  const respondedCount = pollMembers.length - notResponded.length;
+
   return (
-    <div className="flex flex-1 flex-col">
+    <PageContainer>
       <PageHeader
         breadcrumb={
           <>
@@ -91,7 +95,7 @@ function PollView({ poll }: { poll: Poll }) {
           </>
         }
         title={poll.title}
-        meta={`후보 ${options.length}개 · 멤버 ${pollMembers.length}명`}
+        meta={`후보 ${options.length}개 · ${pollMembers.length}명 중 ${respondedCount}명 응답`}
         actions={
           isHost && (
             <span className="inline-flex h-7 items-center rounded-full bg-cream px-3 text-[13px] font-bold text-subtext">
@@ -187,6 +191,7 @@ function PollView({ poll }: { poll: Poll }) {
             options={options}
             members={pollMembers}
             currentUserId={currentUserId}
+            hostId={poll.hostId}
             recommendedIds={recommendedIds}
             isHost={isHost}
             onRespond={handleRespond}
@@ -200,7 +205,7 @@ function PollView({ poll }: { poll: Poll }) {
           </p>
         )}
       </div>
-    </div>
+    </PageContainer>
   );
 }
 
