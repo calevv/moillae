@@ -112,7 +112,7 @@ export default function NotificationMenu() {
           aria-label="최근 알림"
           className="absolute top-full right-0 z-30 mt-2 w-[380px] overflow-hidden rounded-xl border border-line bg-white shadow-[0_4px_16px_rgba(54,23,43,0.12)]"
         >
-          <div className="flex items-center justify-between pt-2 pr-2 pl-4">
+          <div className="flex min-h-11 items-center justify-between pt-1 pr-2 pl-4">
             <span className="text-[15px] font-bold">알림</span>
             {unread > 0 && (
               <button

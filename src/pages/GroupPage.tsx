@@ -12,6 +12,7 @@ import { useAuthStore } from "@/stores/useAuthStore";
 import GroupPanel from "@/components/GroupPanel";
 import PageHeader from "@/components/PageHeader";
 import PageWithPanel from "@/components/PageWithPanel";
+import PageContainer from "@/components/PageContainer";
 
 const MAX_NAME = 20;
 type Sheet = "menu" | "rename" | null;
@@ -157,7 +158,7 @@ function GroupPage() {
   };
 
   return (
-    <div className="flex flex-1 flex-col">
+    <PageContainer wide>
       <PageHeader
         breadcrumb={
           <>
@@ -338,19 +339,24 @@ function GroupPage() {
           )}
 
           {/* 모임 제안 */}
-          <section className="flex flex-col gap-3">
-            <h2 className="text-xl font-extrabold tracking-tight">모임 제안</h2>
+          <section className="flex flex-col gap-3 md:gap-0">
+            <h2 className="text-xl font-extrabold tracking-tight md:h-8 md:text-[17px] md:font-bold">
+              모임 제안
+            </h2>
             {hasPolls ? (
-              groupPolls.map((poll) => (
-                <PollSummaryCard
-                  key={poll.id}
-                  poll={poll}
-                  members={groupMembers}
-                  currentUserId={currentUserId}
-                />
-              ))
+              // 모바일: 카드 사이 간격 / PC: 줄이 붙고, 마지막 줄 아래 선은 이 상자가 그어요
+              <div className="flex flex-col gap-3 md:gap-0 md:border-b md:border-line">
+                {groupPolls.map((poll) => (
+                  <PollSummaryCard
+                    key={poll.id}
+                    poll={poll}
+                    members={groupMembers}
+                    currentUserId={currentUserId}
+                  />
+                ))}
+              </div>
             ) : (
-              <div className="flex flex-col items-center justify-center gap-2.5 rounded-3xl border-[1.5px] border-dashed border-muted-line p-6 text-center">
+              <div className="flex flex-col items-center justify-center gap-2.5 rounded-3xl border-[1.5px] border-dashed border-muted-line p-6 text-center md:mt-1">
                 <span
                   className="flex size-14 items-center justify-center rounded-full bg-cream"
                   aria-hidden="true"
@@ -523,7 +529,7 @@ function GroupPage() {
           </form>
         )}
       </BottomSheet>
-    </div>
+    </PageContainer>
   );
 }
 

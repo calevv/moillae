@@ -1,5 +1,7 @@
 import CopyInviteButton from "@/components/CopyInviteButton";
 import type { Group, Member } from "@/types/poll";
+import { getInviteUrl } from "@/utils/invite";
+import { getAvatarColor } from "@/utils/avatarColor";
 
 type GroupPanelProps = {
   group: Group;
@@ -28,7 +30,7 @@ export default function GroupPanel({ group, members }: GroupPanelProps) {
             <li key={m.id} className="flex h-12 items-center gap-3">
               <span
                 aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-cream text-sm font-bold"
+                className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${getAvatarColor(m.id)}`}
               >
                 {m.name.slice(0, 1)}
               </span>
@@ -57,8 +59,18 @@ export default function GroupPanel({ group, members }: GroupPanelProps) {
             링크를 보내면 친구가 바로 참여할 수 있어요.
           </p>
         )}
-        <div className="mt-2">
-          <CopyInviteButton groupId={group.id} inviteCode={group.inviteCode} />
+        <div className="mt-2 flex gap-2">
+          {/* 주소 칸: 길면 … 으로 잘라요. 복사가 안 되는 환경에서도 직접 선택해서 복사할 수 있어요 */}
+          <span className="flex h-11 min-w-0 flex-1 items-center rounded-[10px] border border-line px-3 text-sm text-subtext">
+            <span className="truncate">
+              {getInviteUrl(group.id, group.inviteCode)}
+            </span>
+          </span>
+          <CopyInviteButton
+            groupId={group.id}
+            inviteCode={group.inviteCode}
+            size="sm"
+          />
         </div>
       </section>
     </div>

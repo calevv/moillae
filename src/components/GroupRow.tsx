@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import type { Group, Poll } from "@/types/poll";
+import { getAvatarColor } from "@/utils/avatarColor";
 import { formatDate } from "@/utils/date";
 import { summarizeGroupPolls } from "@/utils/poll";
 
@@ -29,7 +30,7 @@ export default function GroupRow({
     >
       <span
         aria-hidden="true"
-        className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-peach text-base font-bold"
+        className={`flex size-10 shrink-0 items-center justify-center rounded-[10px] text-base font-bold ${getAvatarColor(group.id)}`}
       >
         {group.name.slice(0, 1)}
       </span>
@@ -41,7 +42,6 @@ export default function GroupRow({
       <span className="flex w-60 shrink-0 items-center gap-2 text-sm">
         {featured ? (
           <>
-            {/* 꽉 찬 점 = 확정, 빈 원 = 투표 중. 글자로도 같이 알려요 */}
             <span
               aria-hidden="true"
               className={`size-2 shrink-0 rounded-full ${
@@ -59,9 +59,9 @@ export default function GroupRow({
         )}
       </span>
 
-      <span className="flex w-24 shrink-0 justify-end">
+      <span className="flex w-28 shrink-0 justify-end">
         {needsCount > 0 && (
-          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-plum px-2.5 text-[13px] font-bold text-white">
+          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-plum px-2.5 text-[13px] font-bold whitespace-nowrap text-white">
             <span className="size-2 rounded-full bg-coral" aria-hidden="true" />
             응답 필요 {needsCount}
           </span>
