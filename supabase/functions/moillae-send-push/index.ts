@@ -126,7 +126,7 @@ Deno.serve(async (req) => {
     (groupRes.data as { name: string } | null)?.name ?? "모일래";
   const pollTitle = poll?.title ?? "모임";
 
-  let body_ = "";
+  let body_: string; // 아래 세 갈래가 모두 값을 넣어서 처음 값은 필요 없어요
   if (n.type === "poll_created") {
     body_ = `새 투표 "${pollTitle}"가 올라왔어요. 가능한 시간을 골라 주세요.`;
   } else if (n.type === "poll_confirmed") {
