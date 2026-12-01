@@ -5,6 +5,8 @@ import { useNotificationViews } from "@/hooks/useNotifications";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useNotificationStore } from "@/stores/useNotificationStore";
 import { toast } from "@/stores/useToastStore";
+import PageContainer from "@/components/PageContainer";
+import PageHeader from "@/components/PageHeader";
 
 function NotificationsPage() {
   const authStatus = useAuthStore((s) => s.status);
@@ -60,50 +62,63 @@ function NotificationsPage() {
     );
   }
 
+  // "모두 읽음": 모바일은 제목 옆, PC는 헤더 오른쪽. 같은 버튼을 두 곳에 그려요
+  const markAllButton = unreadCount > 0 && (
+    <button
+      type="button"
+      onClick={() => void handleMarkAllRead()}
+      className="min-h-11 px-2 text-sm font-bold text-subtext"
+    >
+      모두 읽음
+    </button>
+  );
+
   return (
-    <div className="flex flex-1 flex-col px-5 pt-5 pb-10">
-      <Link
-        to="/home"
-        aria-label="홈으로"
-        className="-ml-2.5 flex size-11 items-center justify-center"
-      >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+    <PageContainer>
+      <PageHeader
+        title="알림"
+        meta={unreadCount > 0 ? `안 읽은 알림 ${unreadCount}개` : undefined}
+        actions={markAllButton}
+      />
+
+      {/* PC: 글 목록이라 본문은 640px(+좌우 여백)까지만 */}
+      <div className="flex flex-1 flex-col px-5 pt-5 pb-10 md:w-full md:max-w-[704px] md:px-8 md:pt-2">
+        {/* 모바일 상단. PC에서는 PC 헤더가 대신해요 */}
+        <Link
+          to="/home"
+          aria-label="홈으로"
+          className="-ml-2.5 flex size-11 items-center justify-center md:hidden"
         >
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
-      </Link>
-
-      <div className="mt-2 flex items-center justify-between gap-3">
-        <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">
-          알림
-        </h1>
-        {unreadCount > 0 && (
-          <button
-            type="button"
-            onClick={() => void handleMarkAllRead()}
-            className="min-h-11 px-2 text-sm font-bold text-subtext"
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            모두 읽음
-          </button>
-        )}
-      </div>
-      {unreadCount > 0 && (
-        <p className="mt-1 text-sm text-subtext">
-          안 읽은 알림 {unreadCount}개
-        </p>
-      )}
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </Link>
 
-      <div className="mt-4">{body}</div>
-    </div>
+        <div className="mt-2 flex items-center justify-between gap-3 md:hidden">
+          <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">
+            알림
+          </h1>
+          {markAllButton}
+        </div>
+        {unreadCount > 0 && (
+          <p className="mt-1 text-sm text-subtext md:hidden">
+            안 읽은 알림 {unreadCount}개
+          </p>
+        )}
+
+        <div className="mt-4 md:mt-0">{body}</div>
+      </div>
+    </PageContainer>
   );
 }
 
