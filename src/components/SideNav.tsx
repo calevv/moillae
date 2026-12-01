@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router";
 import { NAV_ITEMS } from "@/layouts/navItems";
 import { useMyGroups } from "@/hooks/useMyGroups";
+import { getAvatarColor } from "@/utils/avatarColor";
 
 // PC 왼쪽 메뉴: 768~1279px는 아이콘만(레일), 1280px부터 글자까지(넓은 사이드바)
 export default function SideNav() {
@@ -92,7 +93,7 @@ export default function SideNav() {
                   >
                     <span
                       aria-hidden="true"
-                      className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-cream text-[13px] font-bold"
+                      className={`flex size-7 shrink-0 items-center justify-center rounded-lg text-[13px] font-bold ${getAvatarColor(group.id)}`}
                     >
                       {group.name.slice(0, 1)}
                     </span>

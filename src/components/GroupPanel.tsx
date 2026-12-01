@@ -1,6 +1,7 @@
 import CopyInviteButton from "@/components/CopyInviteButton";
 import type { Group, Member } from "@/types/poll";
 import { getInviteUrl } from "@/utils/invite";
+import { getAvatarColor } from "@/utils/avatarColor";
 
 type GroupPanelProps = {
   group: Group;
@@ -29,7 +30,7 @@ export default function GroupPanel({ group, members }: GroupPanelProps) {
             <li key={m.id} className="flex h-12 items-center gap-3">
               <span
                 aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-cream text-sm font-bold"
+                className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${getAvatarColor(m.id)}`}
               >
                 {m.name.slice(0, 1)}
               </span>

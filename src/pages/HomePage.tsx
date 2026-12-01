@@ -179,10 +179,25 @@ function HomePage() {
               </div>
 
               {/* PC: 표 모양 줄 */}
-              <div className="hidden md:block">
+              <section
+                aria-labelledby="home-groups-title"
+                className="hidden md:block"
+              >
+                <div className="flex h-8 items-baseline justify-between">
+                  <h2
+                    id="home-groups-title"
+                    className="text-[17px] font-bold tracking-tight"
+                  >
+                    내 그룹
+                  </h2>
+                  <span className="text-[13px] text-subtext">
+                    {myGroups.length}개
+                  </span>
+                </div>
+                {/* 열 제목: 아래 줄과 같은 칸 폭·간격(gap-3)이라 글자가 줄 내용과 맞아요 */}
                 <div
                   aria-hidden="true"
-                  className="flex h-8 items-center border-b border-line text-[13px] text-subtext"
+                  className="flex h-8 items-center gap-3 border-b border-line text-[13px] text-subtext"
                 >
                   <span className="flex-1">그룹</span>
                   <span className="w-60">진행 중인 모임</span>
@@ -204,7 +219,7 @@ function HomePage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </section>
             </>
           )}
         </div>
