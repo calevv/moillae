@@ -186,7 +186,7 @@ function HomePage() {
                 >
                   <span className="flex-1">그룹</span>
                   <span className="w-60">진행 중인 모임</span>
-                  <span className="w-24" />
+                  <span className="w-28" />
                 </div>
                 <ul>
                   {myGroups.map((group) => (

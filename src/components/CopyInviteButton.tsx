@@ -49,7 +49,7 @@ export default function CopyInviteButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`flex h-[50px] items-center justify-center gap-2 rounded-full text-base font-bold ${style}`}
+      className={`flex h-[50px] items-center justify-center gap-2 rounded-full px-5 text-base font-bold whitespace-nowrap ${style}`}
     >
       <svg
         width="20"

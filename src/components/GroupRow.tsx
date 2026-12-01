@@ -59,9 +59,9 @@ export default function GroupRow({
         )}
       </span>
 
-      <span className="flex w-24 shrink-0 justify-end">
+      <span className="flex w-28 shrink-0 justify-end">
         {needsCount > 0 && (
-          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-plum px-2.5 text-[13px] font-bold text-white">
+          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-plum px-2.5 text-[13px] font-bold whitespace-nowrap text-white">
             <span className="size-2 rounded-full bg-coral" aria-hidden="true" />
             응답 필요 {needsCount}
           </span>
