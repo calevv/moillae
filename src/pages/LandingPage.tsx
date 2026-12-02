@@ -39,6 +39,16 @@ function LandingPage() {
       >
         시작하기
       </Link>
+
+      {/* 푸터: 로그인하지 않아도 첫 화면에서 처리방침을 찾을 수 있게 */}
+      <footer className="-mt-4 -mb-3 flex justify-center">
+        <Link
+          to="/privacy"
+          className="flex min-h-11 items-center px-4 text-[13px] text-subtext underline underline-offset-[3px]"
+        >
+          개인정보 처리방침
+        </Link>
+      </footer>
     </div>
   );
 }

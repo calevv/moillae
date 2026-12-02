@@ -16,6 +16,7 @@ import TabLayout from "@/layouts/TabLayout";
 import ProfilePage from "@/pages/ProfilePage";
 import InstallPage from "@/pages/InstallPage";
 import NotificationsPage from "@/pages/NotificationsPage";
+import PrivacyPage from "@/pages/PrivacyPage";
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +30,8 @@ export const router = createBrowserRouter([
       { path: "signup", element: <SignUpPage /> },
       { path: "invite/:code", element: <InvitePage /> },
       { path: "install", element: <InstallPage /> },
+      { path: "privacy", element: <PrivacyPage /> }, // 현재 처리방침
+      { path: "privacy/:version", element: <PrivacyPage /> }, // 이전 처리방침 (예: /privacy/v1-0)
 
       // 로그인(또는 데모)해야 볼 수 있는 화면
       {

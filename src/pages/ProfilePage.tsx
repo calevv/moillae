@@ -299,6 +299,26 @@ function ProfilePage() {
                 </svg>
               </Link>
             )}
+            <Link
+              to="/privacy"
+              className="flex h-14 items-center justify-between border-b border-line text-base font-medium"
+            >
+              개인정보 처리방침
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="text-subtext"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
             {/* PC: 꽉 찬 버튼 대신 글자만큼, 다른 PC 버튼과 같은 44px */}
             <button
               type="button"

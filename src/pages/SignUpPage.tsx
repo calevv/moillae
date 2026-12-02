@@ -21,6 +21,7 @@ function SignUpPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isOver14, setIsOver14] = useState(false); // 미리 체크해 두지 않아요
 
   if (status === "signedIn") return <Navigate to={next ?? "/home"} replace />;
 
@@ -30,6 +31,7 @@ function SignUpPage() {
     if (!email) return setError("이메일을 입력해 주세요.");
     if (password.length < MIN_PASSWORD)
       return setError(`비밀번호는 ${MIN_PASSWORD}자 이상 입력해 주세요.`);
+    if (!isOver14) return setError("만 14세 이상만 가입할 수 있어요.");
 
     setError(null);
     try {
@@ -139,6 +141,30 @@ function SignUpPage() {
         </span>
       </div>
 
+      {/* 만 14세 이상 확인 (처리방침 2조). 체크 기록은 저장하지 않아요 */}
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="signup-age"
+          className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] font-bold"
+        >
+          <input
+            id="signup-age"
+            type="checkbox"
+            checked={isOver14}
+            onChange={(e) => setIsOver14(e.target.checked)}
+            aria-describedby="signup-age-hint"
+            className="size-5 shrink-0 cursor-pointer accent-plum"
+          />
+          <span>
+            만 14세 이상입니다{" "}
+            <span className="font-medium text-subtext">(필수)</span>
+          </span>
+        </label>
+        <span id="signup-age-hint" className="text-[13px] text-subtext">
+          만 14세 미만은 가입할 수 없어요
+        </span>
+      </div>
+
       {error && (
         <p role="alert" className="text-sm font-bold text-holiday-text">
           {error}
@@ -147,11 +173,26 @@ function SignUpPage() {
 
       <button
         type="submit"
-        disabled={status === "loading"}
+        disabled={!isOver14 || status === "loading"}
         className="h-[54px] rounded-full bg-coral text-[17px] font-bold disabled:opacity-60"
       >
         가입하기
       </button>
+
+      {/* 새 창으로 열어서 입력한 내용이 사라지지 않게 해요 */}
+      <p className="-mt-2 text-center text-[13px] leading-relaxed text-subtext">
+        가입 전에{" "}
+        <Link
+          to="/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold text-plum underline underline-offset-[3px]"
+        >
+          개인정보 처리방침
+          <span className="sr-only"> (새 창)</span>
+        </Link>
+        을 확인해 주세요.
+      </p>
 
       <div className="flex items-center justify-center gap-1 text-[15px] text-subtext">
         <span>이미 계정이 있나요?</span>
