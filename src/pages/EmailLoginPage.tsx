@@ -100,6 +100,14 @@ function EmailLoginPage() {
             {showPassword ? "숨기기" : "보기"}
           </button>
         </div>
+        {/* 입력한 이메일을 재설정 화면에 미리 채워 줘요 */}
+        <Link
+          to="/forgot-password"
+          state={{ email }}
+          className="inline-flex min-h-11 items-center self-end px-1.5 text-sm font-medium text-subtext underline underline-offset-[3px]"
+        >
+          비밀번호를 잊으셨나요?
+        </Link>
       </div>
 
       {error && (
