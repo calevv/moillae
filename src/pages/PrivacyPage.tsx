@@ -161,8 +161,8 @@ function PrivacyPage() {
         </h2>
         {olderVersions.length === 0 ? (
           <p className="mt-2 text-[15px] text-subtext">
-            아직 바뀐 적이 없어요. 지금 보는 {CURRENT_PRIVACY.version} 버전이
-            처음 버전이에요.
+            이전 버전이 없습니다. 현재 {CURRENT_PRIVACY.version} 버전이 최초
+            버전입니다.
           </p>
         ) : (
           <ul className="mt-2 flex flex-col">
@@ -222,60 +222,68 @@ function PolicyBlock({ block }: { block: PrivacyBlock }) {
   return <PolicyTable table={block} />;
 }
 
-// 표: 칸이 많은 표는 휴대폰에서 옆으로 밀어서 봐요 (키보드로도 밀 수 있게 초점 가능)
+// 표: 칸이 많은 표(wide)는 표 대신 줄마다 카드로 아래로 쌓아요 (첫 칸이 카드 제목)
+// 휴대폰은 한 줄에 하나씩, PC는 카드 안을 두 칸으로 나눠요
 function PolicyTable({ table }: { table: PrivacyTable }) {
-  const scrollProps = table.wide
-    ? { tabIndex: 0, role: "region", "aria-label": `${table.caption} 표` }
-    : {};
+  if (table.wide) {
+    return (
+      <ul aria-label={table.caption} className="flex flex-col gap-3">
+        {table.rows.map((row, r) => (
+          <li
+            key={r}
+            className="rounded-xl border border-line px-4 py-3.5 md:px-5 md:py-4"
+          >
+            <h3 className="text-[15px] font-bold">{row[0]}</h3>
+            <dl className="mt-2.5 flex flex-col gap-2.5 text-sm leading-normal md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-3">
+              {row.slice(1).map((cell, c) => (
+                <div key={c} className="flex min-w-0 flex-col gap-0.5">
+                  <dt className="text-[13px] font-medium text-subtext">
+                    {table.head[c + 1]}
+                  </dt>
+                  <dd className="break-words">{cell}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+    );
+  }
 
   return (
-    <div className="flex flex-col gap-1.5">
-      {table.wide && (
-        <p className="text-[13px] text-subtext md:hidden">
-          표를 옆으로 밀어서 볼 수 있어요.
-        </p>
-      )}
-      <div
-        className="overflow-x-auto rounded-xl border border-line"
-        {...scrollProps}
-      >
-        <table
-          className={`w-full border-collapse text-left text-sm leading-normal ${
-            table.wide ? "min-w-[960px]" : ""
-          }`}
-        >
-          <caption className="sr-only">{table.caption}</caption>
-          <thead>
-            <tr>
-              {table.head.map((h) => (
-                <th
-                  key={h}
-                  scope="col"
-                  className="border-b border-line px-3 py-2.5 font-bold whitespace-nowrap"
+    <div className="overflow-x-auto rounded-xl border border-line">
+      <table className="w-full border-collapse text-left text-sm leading-normal">
+        <caption className="sr-only">{table.caption}</caption>
+        <thead>
+          <tr>
+            {table.head.map((h) => (
+              <th
+                key={h}
+                scope="col"
+                className="border-b border-line px-3 py-2.5 font-bold whitespace-nowrap"
+              >
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, r) => (
+            <tr key={r} className="border-t border-line first:border-t-0">
+              {row.map((cell, c) => (
+                <td
+                  key={c}
+                  className={`px-3 py-2.5 align-top break-words ${
+                    c === 0 ? "font-medium" : ""
+                  }`}
                 >
-                  {h}
-                </th>
+                  {cell}
+                </td>
               ))}
             </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row, r) => (
-              <tr key={r} className="border-t border-line first:border-t-0">
-                {row.map((cell, c) => (
-                  <td
-                    key={c}
-                    className={`px-3 py-2.5 align-top break-words ${
-                      c === 0 ? "font-medium" : ""
-                    }`}
-                  >
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

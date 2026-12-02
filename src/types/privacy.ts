@@ -24,7 +24,7 @@ export type PrivacyTable = {
   caption: string; // 화면에는 안 보이고 스크린 리더가 읽어요
   head: string[];
   rows: string[][];
-  wide?: boolean; // 칸이 많아서 휴대폰에서는 옆으로 밀어서 보는 표
+  wide?: boolean; // 칸이 많은 표: 표 대신 줄마다 카드로 아래로 쌓아요
 };
 
 export type PrivacyBlock = PrivacyParagraph | PrivacyList | PrivacyTable;
