@@ -1,4 +1,4 @@
-import type { User } from "@supabase/supabase-js";
+import type { EmailOtpType, User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import type { Profile } from "@/types/auth";
 import type { TableRow } from "@/types/dbHelpers";
@@ -99,6 +99,13 @@ export function authErrorMessage(error: unknown): string {
       return "비밀번호가 너무 짧거나 쉬워요.";
     case "email_address_invalid":
       return "이메일 형식을 확인해 주세요.";
+    case "same_password":
+      return "지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요.";
+    case "otp_expired":
+      return "링크가 만료됐거나 이미 사용됐어요. 재설정 메일을 다시 받아 주세요.";
+    case "over_email_send_rate_limit":
+    case "over_request_rate_limit":
+      return "요청이 너무 잦아요. 1분쯤 뒤에 다시 시도해 주세요.";
     default:
       console.error(error); // 처음 보는 에러는 콘솔에서 code 확인
       return "잠시 후 다시 시도해 주세요.";
@@ -136,4 +143,33 @@ export async function signInWithGoogle(next: string) {
     },
   });
   if (error) throw error;
+}
+
+// 비밀번호 재설정 메일 보내기
+// 가입하지 않은 이메일이어도 Supabase는 에러를 내지 않아요 (가입 여부를 알려 주지 않게)
+export async function sendPasswordResetEmail(email: string) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email);
+  if (error) throw error;
+}
+
+// 메일 링크 확인 (/auth/confirm). 성공하면 로그인 상태가 돼요
+// token_hash 방식이라 메일을 요청한 브라우저가 아니어도 확인돼요
+export async function verifyEmailLink(tokenHash: string, type: EmailOtpType) {
+  const { error } = await supabase.auth.verifyOtp({
+    token_hash: tokenHash,
+    type,
+  });
+  if (error) throw error;
+}
+
+// 새 비밀번호 저장 → 다른 기기 로그아웃 (이 기기는 로그인 유지)
+export async function updatePassword(password: string) {
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) throw error;
+
+  // 비밀번호는 이미 바뀌었으니, 다른 기기 로그아웃이 실패해도 저장은 성공으로 봐요
+  const { error: signOutError } = await supabase.auth.signOut({
+    scope: "others",
+  });
+  if (signOutError) console.error("다른 기기 로그아웃 실패", signOutError);
 }
