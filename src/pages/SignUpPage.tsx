@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, Navigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { authErrorMessage } from "@/api/auth";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useNextPath } from "@/hooks/useNextPath";
@@ -13,6 +13,7 @@ const MAX_NAME = 20;
 function SignUpPage() {
   const status = useAuthStore((s) => s.status);
   const signUp = useAuthStore((s) => s.signUp);
+  const navigate = useNavigate();
 
   const next = useNextPath();
 
@@ -35,7 +36,21 @@ function SignUpPage() {
 
     setError(null);
     try {
-      await signUp(name.trim(), email, password, next ?? "/home");
+      const trimmedEmail = email.trim();
+      const { needsEmailConfirm } = await signUp(
+        name.trim(),
+        trimmedEmail,
+        password,
+        next ?? "/home",
+      );
+      // 메일 인증이 켜져 있으면 "메일을 확인해 주세요" 화면으로 (꺼져 있으면 위의 signedIn 이동이 처리해요)
+      // replace: 뒤로 가기로 가입 폼에 돌아가 같은 내용을 또 보내지 않게
+      if (needsEmailConfirm) {
+        navigate("/signup/check-email", {
+          replace: true,
+          state: { email: trimmedEmail, next, justSent: true },
+        });
+      }
     } catch (err) {
       setError(authErrorMessage(err));
     }

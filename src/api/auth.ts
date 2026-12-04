@@ -63,20 +63,51 @@ export async function signInWithEmail(email: string, password: string) {
   if (error) throw error;
 }
 
+// 에러를 화면에서 구분해야 할 때 쓰는 코드 (예: "email_not_confirmed")
+export function authErrorCode(error: unknown): string | undefined {
+  return (error as { code?: string } | null)?.code;
+}
+
+// 가입 메일의 링크는 /auth/confirm으로 오고, 확인이 끝나면 next로 이동해요
+// next는 메일 템플릿의 {{ .RedirectTo }}로 들어가요 (Redirect URLs 허용 목록 안의 주소만)
+function emailRedirectTo(next: string) {
+  return `${window.location.origin}${next}`;
+}
+
+// 가입. 메일 인증이 켜져 있으면 세션 없이 끝나서 needsEmailConfirm이 true예요
 export async function signUpWithEmail(
   name: string,
   email: string,
   password: string,
   next = "/home",
-) {
-  const { error } = await supabase.auth.signUp({
+): Promise<{ needsEmailConfirm: boolean }> {
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: { display_name: name },
-      // 이메일 인증을 켜면, 인증 메일의 링크가 이 주소로 돌아와요 (지금은 꺼져 있어서 준비만)
-      emailRedirectTo: `${window.location.origin}${next}`,
+      emailRedirectTo: emailRedirectTo(next),
     },
+  });
+  if (error) throw error;
+
+  // 메일 인증이 켜져 있을 때 이미 가입된 이메일이면, Supabase는 에러 대신 로그인 수단(identities)이 빈 사용자를 돌려줘요
+  // 메일 인증이 꺼져 있던 때와 같은 문구를 보여 주려고 같은 에러 코드로 바꿔요
+  if (data.user && data.user.identities?.length === 0) {
+    throw Object.assign(new Error("user_already_exists"), {
+      code: "user_already_exists",
+    });
+  }
+
+  return { needsEmailConfirm: data.session === null };
+}
+
+// 가입 확인 메일 다시 보내기
+export async function resendSignUpEmail(email: string, next = "/home") {
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: emailRedirectTo(next) },
   });
   if (error) throw error;
 }
@@ -88,7 +119,7 @@ export async function signOutFromSupabase() {
 
 // Supabase 에러 코드를 화면 문구로
 export function authErrorMessage(error: unknown): string {
-  const code = (error as { code?: string } | null)?.code;
+  const code = authErrorCode(error);
   switch (code) {
     case "invalid_credentials":
       return "이메일 또는 비밀번호가 틀렸어요. 간편 로그인으로 가입했다면 가입할 때 쓴 방법으로 로그인해 주세요.";
@@ -102,7 +133,9 @@ export function authErrorMessage(error: unknown): string {
     case "same_password":
       return "지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요.";
     case "otp_expired":
-      return "링크가 만료됐거나 이미 사용됐어요. 재설정 메일을 다시 받아 주세요.";
+      return "링크가 만료됐거나 이미 사용됐어요."; // 다음에 할 일은 /auth/confirm 화면이 메일 종류별로 안내해요
+    case "email_not_confirmed":
+      return "아직 메일 인증이 끝나지 않았어요. 가입할 때 받은 메일의 링크를 눌러 주세요.";
     case "over_email_send_rate_limit":
     case "over_request_rate_limit":
       return "요청이 너무 잦아요. 1분쯤 뒤에 다시 시도해 주세요.";

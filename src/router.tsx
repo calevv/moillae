@@ -20,6 +20,7 @@ import PrivacyPage from "@/pages/PrivacyPage";
 import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
 import AuthConfirmPage from "@/pages/AuthConfirmPage";
 import ResetPasswordPage from "@/pages/ResetPasswordPage";
+import CheckEmailPage from "@/pages/CheckEmailPage";
 
 export const router = createBrowserRouter([
   {
@@ -31,11 +32,13 @@ export const router = createBrowserRouter([
       { path: "login", element: <LoginPage /> },
       { path: "login/email", element: <EmailLoginPage /> },
       { path: "signup", element: <SignUpPage /> },
+      { path: "signup/check-email", element: <CheckEmailPage /> }, // 가입 후 메일 인증 안내
       { path: "invite/:code", element: <InvitePage /> },
       { path: "install", element: <InstallPage /> },
       { path: "privacy", element: <PrivacyPage /> }, // 현재 처리방침
       { path: "privacy/:version", element: <PrivacyPage /> }, // 이전 처리방침 (예: /privacy/v1-0)
 
+      // 메일 링크 확인(/auth/confirm)은 비밀번호 재설정과 가입 확인이 같이 써요
       // 비밀번호 재설정: 요청 → 메일 링크 확인 → 새 비밀번호
       // reset-password는 메일 링크로 로그인된 상태에서 쓰지만, 화면 안에서 직접 확인해요
       { path: "forgot-password", element: <ForgotPasswordPage /> },
