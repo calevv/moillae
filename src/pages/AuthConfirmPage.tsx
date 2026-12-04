@@ -3,24 +3,35 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import { Link, Navigate, useSearchParams } from "react-router";
 import { authErrorMessage, verifyEmailLink } from "@/api/auth";
 import { useAuthStore } from "@/stores/useAuthStore";
+import { nextFromRedirectTo, safeNext } from "@/utils/next";
 
-// 메일 링크 종류별 문구. 가입 확인(email)은 가입 메일 인증을 만들 때 쓸 자리예요
-const COPY: Partial<
-  Record<EmailOtpType, { title: string; description: string; next: string }>
-> = {
+type ConfirmCopy = {
+  title: string;
+  description: string;
+  next: string; // 주소에 next가 없을 때 갈 곳
+  failHint: string; // 확인에 실패했을 때 덧붙이는 안내
+  retry: { to: string; label: string }; // 실패 화면의 큰 버튼
+};
+
+// 메일 링크 종류별 문구
+const COPY: Partial<Record<EmailOtpType, ConfirmCopy>> = {
   recovery: {
     title: "비밀번호 재설정",
     description: "아래 버튼을 누르면 새 비밀번호를 정하는 화면으로 넘어가요.",
     next: "/reset-password",
+    failHint: "재설정 메일을 다시 받아 주세요.",
+    retry: { to: "/forgot-password", label: "재설정 메일 다시 받기" },
+  },
+  // 가입 확인. 이미 인증한 링크를 또 누르면 만료로 나와서, 로그인하면 된다고 알려 줘요
+  email: {
+    title: "가입 확인",
+    description: "아래 버튼을 누르면 가입이 끝나고 모일래로 들어가요.",
+    next: "/home",
+    failHint:
+      "이미 인증했다면 로그인해 주세요. 아직 인증 전이라면 로그인할 때 인증 메일을 다시 받을 수 있어요.",
+    retry: { to: "/login/email", label: "로그인하기" },
   },
 };
-
-// 다른 사이트로 보내지 않게 우리 앱 안의 주소만 받아요
-function safeNext(value: string | null, fallback: string) {
-  return value && value.startsWith("/") && !value.startsWith("//")
-    ? value
-    : fallback;
-}
 
 function AuthConfirmPage() {
   const status = useAuthStore((s) => s.status);
@@ -35,8 +46,13 @@ function AuthConfirmPage() {
 
   // 확인이 끝나고, 로그인 상태가 화면에 반영된 다음에 이동해요
   // (바로 이동하면 다음 화면이 아직 로그아웃 상태로 보일 수 있어요)
+  // 갈 곳: 가입 메일의 redirect_to(초대 주소 등) → 주소의 next → 종류별 기본값
   if (verified && status === "signedIn" && copy) {
-    return <Navigate to={safeNext(params.get("next"), copy.next)} replace />;
+    const destination =
+      nextFromRedirectTo(params.get("redirect_to")) ??
+      safeNext(params.get("next")) ??
+      copy.next;
+    return <Navigate to={destination} replace />;
   }
 
   async function handleConfirm() {
@@ -63,20 +79,34 @@ function AuthConfirmPage() {
           <p role="alert" className="text-[15px] leading-relaxed text-subtext">
             {error ??
               "링크가 잘못됐거나 만료됐어요. 메일의 링크를 다시 눌러 주세요."}
+            {copy && ` ${copy.failHint}`}
           </p>
         </div>
-        <Link
-          to="/forgot-password"
-          className="flex h-[54px] items-center justify-center rounded-full bg-coral text-[17px] font-bold"
-        >
-          재설정 메일 다시 받기
-        </Link>
-        <Link
-          to="/login/email"
-          className="-mt-2 flex min-h-11 items-center self-center px-2 text-sm font-medium text-subtext underline underline-offset-[3px]"
-        >
-          로그인 화면으로
-        </Link>
+        {copy ? (
+          <>
+            <Link
+              to={copy.retry.to}
+              className="flex h-[54px] items-center justify-center rounded-full bg-coral text-[17px] font-bold"
+            >
+              {copy.retry.label}
+            </Link>
+            {copy.retry.to !== "/login/email" && (
+              <Link
+                to="/login/email"
+                className="-mt-2 flex min-h-11 items-center self-center px-2 text-sm font-medium text-subtext underline underline-offset-[3px]"
+              >
+                로그인 화면으로
+              </Link>
+            )}
+          </>
+        ) : (
+          <Link
+            to="/login/email"
+            className="flex h-[54px] items-center justify-center rounded-full bg-coral text-[17px] font-bold"
+          >
+            로그인 화면으로
+          </Link>
+        )}
       </div>
     );
   }

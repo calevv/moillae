@@ -28,7 +28,7 @@ type AuthState = {
     email: string,
     password: string,
     next?: string,
-  ) => Promise<void>;
+  ) => Promise<{ needsEmailConfirm: boolean }>;
   signOut: () => Promise<void>;
   enterDemo: () => void;
   updateName: (name: string) => Promise<void>;
@@ -97,7 +97,11 @@ export const useAuthStore = create<AuthState>()((set, get) => {
     signUp: async (name, email, password, next) => {
       set({ status: "loading" });
       try {
-        await signUpWithEmail(name, email, password, next);
+        const result = await signUpWithEmail(name, email, password, next);
+        // 메일 인증이 켜져 있으면 세션이 없어서 리스너가 상태를 바꿔 주지 않아요 → 직접 로그아웃 상태로 돌려요
+        // (꺼져 있으면 지금처럼 리스너가 signedIn으로 바꿔요)
+        if (result.needsEmailConfirm) set(signedOut);
+        return result;
       } catch (error) {
         set(signedOut);
         throw error;

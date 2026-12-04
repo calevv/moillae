@@ -12,3 +12,18 @@ export function safeNext(value: string | null): string | null {
 export function withNext(path: string, next: string | null): string {
   return next ? `${path}?next=${encodeURIComponent(next)}` : path;
 }
+
+// 가입 확인 메일의 redirect_to(전체 주소)에서 앱 안의 경로만 꺼내요
+// "https://moillae.vercel.app/invite/abc" → "/invite/abc"
+// 다른 사이트 주소, 잘못된 값, 첫 화면("/")이면 null (첫 화면은 Supabase가 허용 목록에 없는 주소 대신 넣는 값이라 무시해요)
+export function nextFromRedirectTo(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.origin !== window.location.origin) return null;
+    const path = `${url.pathname}${url.search}${url.hash}`;
+    return path === "/" ? null : safeNext(path);
+  } catch {
+    return null;
+  }
+}

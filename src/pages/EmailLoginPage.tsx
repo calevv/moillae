@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router";
 import { useNextPath } from "@/hooks/useNextPath";
 import { withNext } from "@/utils/next";
-import { authErrorMessage } from "@/api/auth";
+import { authErrorCode, authErrorMessage } from "@/api/auth";
 import { useAuthStore } from "@/stores/useAuthStore";
 
 const inputStyle =
@@ -18,6 +18,10 @@ function EmailLoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // 메일 인증 전인 계정으로 로그인하면, 인증 메일을 다시 받을 수 있게 그 이메일을 기억해요
+  const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(
+    null,
+  );
   // 이동
   if (status === "signedIn") return <Navigate to={next ?? "/home"} replace />;
 
@@ -28,10 +32,13 @@ function EmailLoginPage() {
       return;
     }
     setError(null);
+    setUnconfirmedEmail(null);
     try {
-      await signIn(email, password);
+      await signIn(email.trim(), password);
     } catch (err) {
       setError(authErrorMessage(err));
+      if (authErrorCode(err) === "email_not_confirmed")
+        setUnconfirmedEmail(email.trim());
     }
   }
 
@@ -111,9 +118,21 @@ function EmailLoginPage() {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm font-bold text-holiday-text">
-          {error}
-        </p>
+        <div className="flex flex-col gap-1">
+          <p role="alert" className="text-sm font-bold text-holiday-text">
+            {error}
+          </p>
+          {/* 인증 전 계정: 메일 확인 화면에서 인증 메일을 다시 받을 수 있어요 */}
+          {unconfirmedEmail && (
+            <Link
+              to="/signup/check-email"
+              state={{ email: unconfirmedEmail, next, justSent: false }}
+              className="inline-flex min-h-11 items-center self-start text-sm font-bold text-plum underline underline-offset-[3px]"
+            >
+              인증 메일 다시 받기
+            </Link>
+          )}
+        </div>
       )}
 
       <button
