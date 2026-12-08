@@ -94,12 +94,12 @@ function LoginPage() {
               className="size-5 shrink-0 cursor-pointer accent-plum"
             />
             <span>
-              만 14세 이상입니다{" "}
+              만 14세 이상입니다
               <span className="font-medium text-subtext">(필수)</span>
             </span>
           </label>
           <span id="login-age-hint" className="text-[13px] text-subtext">
-            구글로 처음 시작하면 바로 가입돼서 먼저 확인해요
+            만 14세 미만은 가입할 수 없어요
           </span>
         </div>
         <button
