@@ -112,20 +112,21 @@ function CheckEmailPage() {
       )}
 
       <div className="-mt-2 flex flex-col items-center">
-        <Link
-          to={withNext("/signup", next)}
-          className="flex min-h-11 items-center px-2 text-sm font-medium text-subtext underline underline-offset-[3px]"
-        >
-          다른 이메일로 가입하기
-        </Link>
+        {/* 이메일을 모를 때는 위의 큰 버튼이 이미 로그인 화면으로 가요 */}
         {email && (
           <Link
             to={withNext("/login/email", next)}
             className="flex min-h-11 items-center px-2 text-sm font-medium text-subtext underline underline-offset-[3px]"
           >
-            로그인 화면으로
+            다른 계정으로 로그인
           </Link>
         )}
+        <Link
+          to={withNext("/signup", next)}
+          className="flex min-h-11 items-center px-2 text-sm font-medium text-subtext underline underline-offset-[3px]"
+        >
+          이메일을 잘못 입력했다면 다시 가입하기
+        </Link>
       </div>
     </div>
   );
