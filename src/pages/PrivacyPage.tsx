@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import {
   Link,
   Navigate,
@@ -7,11 +7,13 @@ import {
   useParams,
 } from "react-router";
 import {
-  CURRENT_PRIVACY,
-  PRIVACY_VERSIONS,
   findPrivacyVersion,
   formatPolicyDate,
   getAppliedPeriod,
+  getCurrentPrivacy,
+  getPastPrivacy,
+  getUpcomingPrivacy,
+  todayInKorea,
 } from "@/data/privacy";
 import type {
   PrivacyBlock,
@@ -24,15 +26,22 @@ function PrivacyPage() {
   const { version: slug } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  // 오늘 날짜는 화면을 처음 열 때 한 번만 정해요 (다시 그려질 때마다 바뀌지 않게)
+  const [today] = useState(todayInKorea);
+
+  // 시행일 기준으로 현재 / 시행 예정 / 이전 버전을 나눠요
+  const current = getCurrentPrivacy(today);
+  const upcoming = getUpcomingPrivacy(today);
+  const olderVersions = getPastPrivacy(today);
 
   // /privacy/v1-0 처럼 지금 버전을 주소로 열면 /privacy로 보내요
-  if (slug === CURRENT_PRIVACY.slug) return <Navigate to="/privacy" replace />;
+  if (slug === current.slug) return <Navigate to="/privacy" replace />;
 
-  const policy = slug ? findPrivacyVersion(slug) : CURRENT_PRIVACY;
+  const policy = slug ? findPrivacyVersion(slug) : current;
   if (!policy) return <Navigate to="/privacy" replace />;
 
-  const isCurrent = policy === CURRENT_PRIVACY;
-  const olderVersions = PRIVACY_VERSIONS.slice(1);
+  const isCurrent = policy === current;
+  const isUpcoming = upcoming.includes(policy);
 
   // 앱 안에서 들어왔으면 이전 화면으로, 주소로 바로 열었거나 새 창이면 첫 화면으로
   function goBack() {
@@ -86,12 +95,51 @@ function PrivacyPage() {
         </p>
       </header>
 
+      {/* 현재 처리방침을 보고 있는데 시행 예정인 개정이 있을 때 (13조: 시행 전 미리 게시) */}
+      {isCurrent &&
+        upcoming.map((v) => (
+          <div
+            key={v.slug}
+            className="mt-5 rounded-2xl border-[1.5px] border-plum px-4 py-3.5 text-[15px] leading-relaxed"
+          >
+            <p className="font-bold">처리방침이 바뀔 예정이에요</p>
+            <p className="mt-0.5">
+              {formatPolicyDate(v.effectiveDate)}부터 버전 {v.version}{" "}
+              처리방침이 적용돼요. 그전까지는 지금 보고 있는 처리방침이
+              적용돼요.
+            </p>
+            <Link
+              to={`/privacy/${v.slug}`}
+              className="mt-1 inline-flex min-h-11 items-center font-bold underline underline-offset-[3px]"
+            >
+              바뀌는 처리방침 미리 보기
+            </Link>
+          </div>
+        ))}
+
+      {/* 시행 예정 버전을 보고 있을 때 */}
+      {isUpcoming && (
+        <div className="mt-5 rounded-2xl border-[1.5px] border-plum px-4 py-3.5 text-[15px] leading-relaxed">
+          <p className="font-bold">시행 예정인 처리방침이에요</p>
+          <p className="mt-0.5">
+            {formatPolicyDate(policy.effectiveDate)}부터 적용돼요. 그전까지는
+            현재 처리방침(버전 {current.version})이 적용돼요.
+          </p>
+          <Link
+            to="/privacy"
+            className="mt-1 inline-flex min-h-11 items-center font-bold underline underline-offset-[3px]"
+          >
+            현재 처리방침 보기
+          </Link>
+        </div>
+      )}
+
       {/* 이전 버전을 보고 있을 때 */}
-      {!isCurrent && (
+      {!isCurrent && !isUpcoming && (
         <div className="mt-5 rounded-2xl border-[1.5px] border-plum px-4 py-3.5 text-[15px] leading-relaxed">
           <p className="font-bold">이전 버전이에요</p>
           <p className="mt-0.5">
-            {getAppliedPeriod(policy)} 동안 적용된 처리방침이에요.
+            {getAppliedPeriod(policy, today)} 동안 적용된 처리방침이에요.
           </p>
           <Link
             to="/privacy"
@@ -161,7 +209,7 @@ function PrivacyPage() {
         </h2>
         {olderVersions.length === 0 ? (
           <p className="mt-2 text-[15px] text-subtext">
-            이전 버전이 없습니다. 현재 {CURRENT_PRIVACY.version} 버전이 최초
+            이전 버전이 없습니다. 현재 {current.version} 버전이 최초
             버전입니다.
           </p>
         ) : (
@@ -176,7 +224,7 @@ function PrivacyPage() {
                   <span>
                     버전 {v.version}
                     <span className="ml-2 text-subtext">
-                      {getAppliedPeriod(v)}
+                      {getAppliedPeriod(v, today)}
                     </span>
                   </span>
                   <svg
