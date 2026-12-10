@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
   Link,
   Navigate,
@@ -29,6 +29,17 @@ function PrivacyPage() {
   // 오늘 날짜는 화면을 처음 열 때 한 번만 정해요 (다시 그려질 때마다 바뀌지 않게)
   const [today] = useState(todayInKorea);
 
+  // 다른 버전으로 바꾸면 맨 위로 올리고 제목에 초점을 옮겨요
+  // (같은 화면이라 스크롤이 그대로 남아서, 아래 목록을 누르면 바뀐 걸 알아채기 어려워요)
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const prevSlug = useRef(slug);
+  useEffect(() => {
+    if (prevSlug.current === slug) return; // 처음 열 때는 그대로
+    prevSlug.current = slug;
+    window.scrollTo(0, 0);
+    titleRef.current?.focus({ preventScroll: true });
+  }, [slug]);
+
   // 시행일 기준으로 현재 / 시행 예정 / 이전 버전을 나눠요
   const current = getCurrentPrivacy(today);
   const upcoming = getUpcomingPrivacy(today);
@@ -42,6 +53,8 @@ function PrivacyPage() {
 
   const isCurrent = policy === current;
   const isUpcoming = upcoming.includes(policy);
+  // 아래 목록: 시행된 버전(현재 + 이전) 중 지금 보고 있는 버전을 뺀 나머지
+  const otherVersions = [current, ...olderVersions].filter((v) => v !== policy);
 
   // 앱 안에서 들어왔으면 이전 화면으로, 주소로 바로 열었거나 새 창이면 첫 화면으로
   function goBack() {
@@ -86,7 +99,11 @@ function PrivacyPage() {
 
       {/* 제목 */}
       <header className="mt-[22px] flex flex-col gap-2">
-        <h1 className="text-[30px] leading-tight font-extrabold tracking-tight md:text-[34px]">
+        <h1
+          ref={titleRef}
+          tabIndex={-1}
+          className="text-[30px] leading-tight font-extrabold tracking-tight focus:outline-none md:text-[34px]"
+        >
           개인정보 처리방침
         </h1>
         <p className="text-[15px] font-medium text-subtext">
@@ -199,30 +216,33 @@ function PrivacyPage() {
         ))}
       </div>
 
-      {/* 이전 처리방침 */}
+      {/* 다른 버전: 현재 처리방침을 볼 때는 이전 버전만, 다른 버전을 볼 때는 현재 버전도 함께 */}
       <section aria-labelledby="privacy-history-title" className="pt-7">
         <h2
           id="privacy-history-title"
           className="text-lg font-bold tracking-tight md:text-xl"
         >
-          이전 처리방침
+          {isCurrent ? "이전 처리방침" : "다른 버전"}
         </h2>
-        {olderVersions.length === 0 ? (
+        {otherVersions.length === 0 ? (
           <p className="mt-2 text-[15px] text-subtext">
-            이전 버전이 없습니다. 현재 {current.version} 버전이 최초
-            버전입니다.
+            이전 버전이 없습니다. 현재 {current.version} 버전이 최초 버전입니다.
           </p>
         ) : (
           <ul className="mt-2 flex flex-col">
-            {olderVersions.map((v) => (
+            {otherVersions.map((v) => (
               <li key={v.slug} className="border-b border-line">
                 <Link
-                  to={`/privacy/${v.slug}`}
-                  aria-current={v === policy ? "page" : undefined}
-                  className="flex min-h-14 items-center justify-between gap-3 py-2 text-[15px] aria-[current=page]:font-bold"
+                  to={v === current ? "/privacy" : `/privacy/${v.slug}`}
+                  className="flex min-h-14 items-center justify-between gap-3 py-2 text-[15px]"
                 >
                   <span>
                     버전 {v.version}
+                    {v === current && (
+                      <span className="ml-2 rounded-full bg-plum px-2 py-0.5 text-xs font-bold text-white">
+                        현재
+                      </span>
+                    )}
                     <span className="ml-2 text-subtext">
                       {getAppliedPeriod(v, today)}
                     </span>
