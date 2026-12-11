@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase";
 import type { Profile } from "@/types/auth";
 import type { TableRow } from "@/types/dbHelpers";
 
-// 프로필에서 쓰는 칸만. select 세 곳이 같은 칸을 쓰게 한 곳에 모아 둬요
+// 프로필에서 쓰는 칸만. select하는 곳들이 같은 칸을 쓰게 한 곳에 모아 둬요
 const PROFILE_COLUMNS = "id, display_name, avatar_url";
 type ProfileRow = Pick<
   TableRow<"profiles">,
@@ -26,36 +26,61 @@ async function fetchProfile(userId: string): Promise<Profile | null> {
   return data ? toProfile(data) : null;
 }
 
-// 모일래 프로필이 있으면 가져오고, 없으면 만들어요 (다른 앱 가입자 대비)
-export async function ensureProfile(user: User): Promise<Profile> {
-  const existing = await fetchProfile(user.id);
-  if (existing) return existing;
+type UserMeta = {
+  display_name?: string; // 모일래 이메일 가입 폼에서 넣는 이름
+  full_name?: string; // 구글이 주는 이름
+  avatar_url?: string; // 구글 프로필 사진 주소
+};
 
-  const meta = user.user_metadata as {
-    display_name?: string;
-    full_name?: string;
-    avatar_url?: string;
-  };
-  const fallback = user.email?.split("@")[0] ?? "친구";
-  const displayName = (meta.display_name ?? meta.full_name ?? fallback).slice(
-    0,
-    20,
-  );
+const MAX_NAME = 20;
 
-  // 로그인 이벤트가 겹쳐 동시에 불려도 한 번만 만들어지게: 이미 있으면 그냥 넘어가요
-  const { error: insertError } = await supabase.from("profiles").upsert(
+// 모일래 프로필이 있으면 "가입을 마친 사람"이에요.
+// 프로필 만들기: 로그인 이벤트가 겹쳐 동시에 불려도 한 번만 만들어지게, 이미 있으면 그냥 넘어가요
+async function insertProfile(user: User, displayName: string) {
+  const meta = user.user_metadata as UserMeta;
+  const { error } = await supabase.from("profiles").upsert(
     {
       id: user.id,
-      display_name: displayName,
+      display_name: displayName.slice(0, MAX_NAME),
       avatar_url: meta.avatar_url ?? null,
     },
     { onConflict: "id", ignoreDuplicates: true },
   );
-  if (insertError) throw insertError;
+  if (error) throw error;
 
   const created = await fetchProfile(user.id);
   if (!created) throw new Error("profile_not_created");
   return created;
+}
+
+// 로그인한 사람의 모일래 프로필 가져오기
+// - 있으면: 그대로
+// - 없고, 모일래 이메일 가입 폼으로 가입한 사람이면(display_name이 있음): 폼에서 이름과 만 14세를 이미 받았으니 바로 만들어요
+// - 없고, 그 밖의 경우(구글로 처음 온 사람, 같은 로그인을 쓰는 다른 앱 가입자): null → 가입 마무리 화면에서 이름과 만 14세를 확인해요
+// 주의: 같은 로그인을 쓰는 두 번째 앱이 display_name을 쓰게 되면 이 구분을 모일래 전용 값으로 바꿔야 해요
+export async function loadProfileForUser(user: User): Promise<Profile | null> {
+  const existing = await fetchProfile(user.id);
+  if (existing) return existing;
+
+  const meta = user.user_metadata as UserMeta;
+  if (meta.display_name) return insertProfile(user, meta.display_name);
+
+  return null;
+}
+
+// 가입 마무리 화면에 미리 채워 둘 이름 (구글 이름 → 이메일 앞부분)
+export function suggestedNameFor(user: User): string {
+  const meta = user.user_metadata as UserMeta;
+  const fallback = user.email?.split("@")[0] ?? "";
+  return (meta.full_name ?? fallback).slice(0, MAX_NAME);
+}
+
+// 가입 마무리 화면에서 확인을 마치면 프로필을 만들어요 (= 가입 완료)
+export async function createMyProfile(displayName: string): Promise<Profile> {
+  const { data, error } = await supabase.auth.getUser();
+  if (error) throw error;
+  if (!data.user) throw new Error("not_authenticated");
+  return insertProfile(data.user, displayName);
 }
 
 export async function signInWithEmail(email: string, password: string) {

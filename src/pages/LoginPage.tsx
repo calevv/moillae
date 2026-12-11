@@ -13,7 +13,6 @@ function LoginPage() {
   const navigate = useNavigate();
   const next = useNextPath(); // 로그인 후 돌아갈 곳 (없으면 null)
   const [googlePending, setGooglePending] = useState(false);
-  const [isOver14, setIsOver14] = useState(false); // 미리 체크해 두지 않아요. 기록도 저장하지 않아요
   const { inAppBrowser, platform, isStandalone } = getInstallContext(); // 카톡 등 앱 안 브라우저에서는 구글이 로그인을 막아요
   // 아이폰 홈 화면 앱: Gmail 앱으로 갔다 오는 2단계 인증이 끊겨요 (21-7)
   const isIosApp = platform === "ios" && isStandalone;
@@ -36,8 +35,8 @@ function LoginPage() {
     navigate("/home");
   }
 
+  // 만 14세 확인은 로그인 뒤에 해요: 처음 온 사람만 가입 마무리 화면(/welcome)에서 (기존 회원은 체크 없이 바로)
   async function handleGoogle() {
-    if (!isOver14) return; // 버튼이 비활성이라 보통은 여기까지 오지 않아요
     setGooglePending(true);
     try {
       await signInWithGoogle(next ?? "/home"); // 성공하면 구글 화면으로 이동해요
@@ -79,33 +78,10 @@ function LoginPage() {
       </div>
 
       <div className="mt-2 flex flex-col gap-3">
-        {/* 만 14세 이상 확인 (처리방침 2조). 구글은 처음 들어오면 바로 가입돼서 버튼 앞에서 확인해요 */}
-        <div className="flex flex-col gap-0.5">
-          <label
-            htmlFor="login-age"
-            className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] font-bold"
-          >
-            <input
-              id="login-age"
-              type="checkbox"
-              checked={isOver14}
-              onChange={(e) => setIsOver14(e.target.checked)}
-              aria-describedby="login-age-hint"
-              className="size-5 shrink-0 cursor-pointer accent-plum"
-            />
-            <span>
-              만 14세 이상입니다
-              <span className="font-medium text-subtext">(필수)</span>
-            </span>
-          </label>
-          <span id="login-age-hint" className="text-[13px] text-subtext">
-            만 14세 미만은 가입할 수 없어요
-          </span>
-        </div>
         <button
           type="button"
           onClick={() => void handleGoogle()}
-          disabled={!isOver14 || googlePending || inAppBrowser !== null}
+          disabled={googlePending || inAppBrowser !== null}
           className="h-[54px] rounded-full bg-coral text-[17px] font-bold disabled:opacity-50"
         >
           {googlePending ? "구글로 이동하는 중…" : "Google로 계속하기"}

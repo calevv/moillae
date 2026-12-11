@@ -21,6 +21,7 @@ import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
 import AuthConfirmPage from "@/pages/AuthConfirmPage";
 import ResetPasswordPage from "@/pages/ResetPasswordPage";
 import CheckEmailPage from "@/pages/CheckEmailPage";
+import WelcomePage from "@/pages/WelcomePage";
 
 export const router = createBrowserRouter([
   {
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
       { path: "login/email", element: <EmailLoginPage /> },
       { path: "signup", element: <SignUpPage /> },
       { path: "signup/check-email", element: <CheckEmailPage /> }, // 가입 후 메일 인증 안내
+      { path: "welcome", element: <WelcomePage /> }, // 구글 등으로 처음 온 사람: 이름과 만 14세 확인
       { path: "invite/:code", element: <InvitePage /> },
       { path: "install", element: <InstallPage /> },
       { path: "privacy", element: <PrivacyPage /> }, // 현재 처리방침

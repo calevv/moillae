@@ -1,10 +1,12 @@
 import type { Session } from "@supabase/supabase-js";
 import { create } from "zustand";
 import {
-  ensureProfile,
+  createMyProfile,
+  loadProfileForUser,
   signInWithEmail,
   signOutFromSupabase,
   signUpWithEmail,
+  suggestedNameFor,
   updateDisplayName,
   clearLocalSession,
 } from "@/api/auth";
@@ -14,13 +16,17 @@ import { supabase } from "@/lib/supabase";
 import type { Profile } from "@/types/auth";
 import { detachPush, getCurrentSubscription } from "@/utils/push";
 
-type AuthStatus = "loading" | "signedOut" | "signedIn" | "demo";
+// onboarding: 로그인은 됐지만 모일래 프로필이 아직 없음 → 가입 마무리 화면에서 이름과 만 14세 확인
+type AuthStatus = "loading" | "signedOut" | "signedIn" | "onboarding" | "demo";
 
 type AuthState = {
   status: AuthStatus;
   userId: string | null;
   email: string | null;
   profile: Profile | null;
+  suggestedName: string; // onboarding일 때 이름 칸에 미리 채울 값
+  completeOnboarding: (name: string) => Promise<void>;
+  cancelOnboarding: () => Promise<void>;
   startAuthListener: () => () => void;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (
@@ -40,6 +46,7 @@ const signedOut = {
   userId: null,
   email: null,
   profile: null,
+  suggestedName: "",
 };
 
 export const useAuthStore = create<AuthState>()((set, get) => {
@@ -55,13 +62,25 @@ export const useAuthStore = create<AuthState>()((set, get) => {
       return;
     }
     try {
-      const profile = await ensureProfile(session.user);
+      const profile = await loadProfileForUser(session.user);
       if (seq !== sessionSeq) return;
+      if (!profile) {
+        // 처음 온 사람: 프로필은 가입 마무리 화면에서 확인을 마친 뒤에 만들어요
+        set({
+          status: "onboarding",
+          userId: session.user.id,
+          email: session.user.email ?? null,
+          profile: null,
+          suggestedName: suggestedNameFor(session.user),
+        });
+        return;
+      }
       set({
         status: "signedIn",
         userId: session.user.id,
         email: session.user.email ?? null,
         profile,
+        suggestedName: "",
       });
     } catch (error) {
       if (seq !== sessionSeq) return;
@@ -75,6 +94,22 @@ export const useAuthStore = create<AuthState>()((set, get) => {
     userId: null,
     email: null,
     profile: null,
+    suggestedName: "",
+
+    // 가입 마무리 화면에서 확인을 마치면 프로필을 만들고 로그인 상태로 (= 가입 완료)
+    completeOnboarding: async (name) => {
+      if (get().status !== "onboarding") return;
+      const profile = await createMyProfile(name); // 실패하면 에러가 화면까지 올라가요
+      sessionSeq++; // 그사이 진행 중이던 옛 세션 처리가 "프로필 없음"으로 덮어쓰지 않게
+      set({ status: "signedIn", profile, suggestedName: "" });
+    },
+
+    // "그만두기": 방금 만들어진 로그인 계정을 탈퇴와 같은 방법으로 지워요
+    // (모일래 데이터는 없고, 다른 앱 가입 기록도 없으면 로그인 계정까지 삭제)
+    cancelOnboarding: async () => {
+      if (get().status !== "onboarding") return;
+      await get().deleteAccount();
+    },
 
     startAuthListener: () => {
       const { data } = supabase.auth.onAuthStateChange((_event, session) => {
