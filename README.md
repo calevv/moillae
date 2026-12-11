@@ -34,7 +34,7 @@
 | ---------- | ---------------------------------------------------------------------------------------- |
 | 프론트엔드 | React, TypeScript, Vite                                                                  |
 | 스타일     | Tailwind CSS v4 (`@theme` 디자인 토큰)                                                   |
-| 라우팅     | React Router v7 (Data 모드)                                                              |
+| 라우팅     | React Router v8 (`createBrowserRouter`)                                                  |
 | 상태 관리  | Zustand v5                                                                               |
 | 백엔드     | Supabase (Auth, Postgres, RLS, DB 함수, 트리거, Edge Functions, Database Webhooks)       |
 | 로그인     | 이메일(가입 메일 인증), Google OAuth (PKCE), 메일 링크 확인 (`token_hash` + `verifyOtp`) |
