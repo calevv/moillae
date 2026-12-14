@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, Navigate } from "react-router";
+import { Link, Navigate, useLocation } from "react-router";
 import { useNextPath } from "@/hooks/useNextPath";
 import { withNext } from "@/utils/next";
 import { authErrorCode, authErrorMessage } from "@/api/auth";
@@ -13,15 +13,16 @@ function EmailLoginPage() {
   const signIn = useAuthStore((s) => s.signIn);
 
   const next = useNextPath();
+  // 메일 확인 화면에서 넘겨준 이메일(인증을 마친 계정)을 미리 채워요
+  const initialEmail =
+    (useLocation().state as { email?: string } | null)?.email ?? "";
 
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // 메일 인증 전인 계정으로 로그인하면, 인증 메일을 다시 받을 수 있게 그 이메일을 기억해요
-  const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(
-    null,
-  );
+  const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(null);
   // 이동
   if (status === "signedIn") return <Navigate to={next ?? "/home"} replace />;
 
@@ -94,6 +95,8 @@ function EmailLoginPage() {
             id="login-password"
             type={showPassword ? "text" : "password"}
             autoComplete="current-password"
+            // 이메일이 채워져 왔으면 바로 비밀번호를 입력할 수 있게
+            autoFocus={initialEmail !== ""}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className={`${inputStyle} pr-16`}

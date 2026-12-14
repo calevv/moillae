@@ -74,7 +74,10 @@ function CheckEmailPage() {
 
       <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed text-subtext">
         <li>메일이 안 보이면 스팸함도 확인해 주세요.</li>
-        <li>다른 기기의 메일 앱에서 링크를 열어도 돼요.</li>
+        <li>
+          다른 기기나 메일 앱에서 링크를 열었다면, 인증을 마친 뒤 이 화면에서
+          로그인해 주세요.
+        </li>
       </ul>
 
       {notice && (
@@ -111,16 +114,19 @@ function CheckEmailPage() {
         </Link>
       )}
 
+      {/* 다른 기기·메일 앱에서 인증하면 이 창은 알 수 없어서, 로그인으로 이어 줘요.
+          이메일을 미리 채우고 next(초대 주소 등)도 그대로 넘겨요 */}
+      {email && (
+        <Link
+          to={withNext("/login/email", next)}
+          state={{ email }}
+          className="-mt-2 flex h-[54px] items-center justify-center rounded-full border-[1.5px] border-plum text-[17px] font-bold"
+        >
+          인증을 마쳤다면 로그인하기
+        </Link>
+      )}
+
       <div className="-mt-2 flex flex-col items-center">
-        {/* 이메일을 모를 때는 위의 큰 버튼이 이미 로그인 화면으로 가요 */}
-        {email && (
-          <Link
-            to={withNext("/login/email", next)}
-            className="flex min-h-11 items-center px-2 text-sm font-medium text-subtext underline underline-offset-[3px]"
-          >
-            다른 계정으로 로그인
-          </Link>
-        )}
         <Link
           to={withNext("/signup", next)}
           className="flex min-h-11 items-center px-2 text-sm font-medium text-subtext underline underline-offset-[3px]"
