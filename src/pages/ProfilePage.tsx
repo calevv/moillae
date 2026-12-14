@@ -133,11 +133,11 @@ function ProfilePage() {
   }
 
   return (
-    <PageContainer>
+    <PageContainer narrow="settings">
       <PageHeader title="내 정보" />
 
-      {/* PC: 설정 화면이라 본문은 560px(+좌우 여백)까지만 */}
-      <div className="flex flex-1 flex-col px-5 pt-5 pb-10 md:w-full md:max-w-[624px] md:px-8 md:pt-2">
+      {/* PC: 설정 화면이라 본문은 560px(+좌우 여백)까지만. 폭은 PageContainer narrow가 정해요 */}
+      <div className="flex flex-1 flex-col px-5 pt-5 pb-10 md:w-full md:px-8 md:pt-2">
         {/* 머리 (모바일). PC에서는 로고가 왼쪽 메뉴에, 제목은 PC 헤더에 있어요 */}
         <div className="flex flex-col gap-5 md:hidden">
           <div className="flex h-11 items-center gap-2">

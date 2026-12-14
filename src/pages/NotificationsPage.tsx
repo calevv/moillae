@@ -74,15 +74,15 @@ function NotificationsPage() {
   );
 
   return (
-    <PageContainer>
+    <PageContainer narrow="list">
       <PageHeader
         title="알림"
         meta={unreadCount > 0 ? `안 읽은 알림 ${unreadCount}개` : undefined}
         actions={markAllButton}
       />
 
-      {/* PC: 글 목록이라 본문은 640px(+좌우 여백)까지만 */}
-      <div className="flex flex-1 flex-col px-5 pt-5 pb-10 md:w-full md:max-w-[704px] md:px-8 md:pt-2">
+      {/* PC: 글 목록이라 본문은 640px(+좌우 여백)까지만. 폭은 PageContainer narrow가 정해요 */}
+      <div className="flex flex-1 flex-col px-5 pt-5 pb-10 md:w-full md:px-8 md:pt-2">
         {/* 모바일 상단. PC에서는 PC 헤더가 대신해요 */}
         <Link
           to="/home"

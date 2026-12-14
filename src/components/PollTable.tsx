@@ -6,7 +6,8 @@ import { countYes } from "@/utils/poll";
 
 const MEMBER_COL = 168; // 멤버 칸 폭 (시안)
 const MIN_OPTION_COL = 160; // 후보 칸 최소 폭. 후보가 많으면 이보다 좁아지지 않고 가로로 스크롤
-const MAX_OPTION_COL = 240; // 후보 칸 최대 폭. 후보가 적어도 버튼이 끝없이 늘어나지 않게
+// 후보 칸은 시안처럼 본문 폭을 나눠 채워요(168 + 1fr).
+// 후보가 적어 칸이 넓어져도 버튼은 216px(예전 칸 최대 240 - 좌우 여백 24)까지만 늘어나요 (max-w-[216px])
 
 type PollTableProps = {
   options: TimeOption[];
@@ -64,7 +65,7 @@ function MyResponse({ status, optionLabel, onRespond }: MyResponseProps) {
   };
 
   return (
-    <div className="flex gap-1.5">
+    <div className="flex max-w-[216px] gap-1.5">
       {button("yes", "가능")}
       {button("no", "불가능")}
     </div>
@@ -95,10 +96,7 @@ export default function PollTable({
     <div className="overflow-x-auto">
       <table
         className="w-full table-fixed border-collapse text-left"
-        style={{
-          minWidth: MEMBER_COL + options.length * MIN_OPTION_COL,
-          maxWidth: MEMBER_COL + options.length * MAX_OPTION_COL,
-        }}
+        style={{ minWidth: MEMBER_COL + options.length * MIN_OPTION_COL }}
       >
         <caption className="sr-only">후보 시간별 멤버 응답</caption>
         <colgroup>
@@ -219,7 +217,7 @@ export default function PollTable({
                     type="button"
                     onClick={() => onConfirm(o.id)}
                     aria-label={`${formatDate(o.date)} ${formatTime(o.time)}로 확정`}
-                    className={`h-11 w-full rounded-full text-sm font-bold ${
+                    className={`h-11 w-full max-w-[216px] rounded-full text-sm font-bold ${
                       recommendedIds.has(o.id)
                         ? "bg-coral"
                         : "border-[1.5px] border-plum"
