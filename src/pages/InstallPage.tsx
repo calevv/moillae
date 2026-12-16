@@ -7,6 +7,7 @@ import {
   kakaoOpenExternalUrl,
   type InstallContext,
 } from "@/utils/device";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
 
 type Step = { text: string; hint?: string };
 
@@ -247,19 +248,7 @@ function InstallPage() {
         aria-label="뒤로 가기"
         className="-ml-2.5 flex size-11 items-center justify-center"
       >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
+        <ChevronLeftIcon />
       </button>
 
       <h1 className="mt-2.5 text-[28px] leading-tight font-extrabold tracking-tight">

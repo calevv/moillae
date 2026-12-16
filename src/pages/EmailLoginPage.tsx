@@ -4,6 +4,7 @@ import { useNextPath } from "@/hooks/useNextPath";
 import { withNext } from "@/utils/next";
 import { authErrorCode, authErrorMessage } from "@/api/auth";
 import { useAuthStore } from "@/stores/useAuthStore";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
 
 const inputStyle =
   "h-14 w-full rounded-2xl border-[1.5px] border-muted-line bg-white px-4 text-[17px] font-medium outline-none focus:border-plum";
@@ -53,19 +54,7 @@ function EmailLoginPage() {
         aria-label="뒤로 가기"
         className="-ml-2.5 flex size-11 items-center justify-center"
       >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
+        <ChevronLeftIcon />
       </Link>
 
       <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">

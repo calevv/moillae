@@ -2,6 +2,8 @@ import { Link } from "react-router";
 import type { Member, Poll } from "@/types/poll";
 import { formatDate, formatTime } from "@/utils/date";
 import { countYes, getTopOption, needsMyResponse } from "@/utils/poll";
+import CheckIcon from "@/components/icons/CheckIcon";
+import ChevronRightIcon from "@/components/icons/ChevronRightIcon";
 
 type PollSummaryCardProps = {
   poll: Poll;
@@ -29,22 +31,7 @@ function StatusLabel({ confirmed }: { confirmed: boolean }) {
 }
 
 function Chevron() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="shrink-0 text-subtext"
-    >
-      <path d="M9 5l7 7-7 7" />
-    </svg>
-  );
+  return <ChevronRightIcon size={16} className="shrink-0 text-subtext" />;
 }
 
 // 모바일은 크림색 카드, PC(md 이상)는 선으로 나눈 줄
@@ -71,19 +58,7 @@ export default function PollSummaryCard({
               {poll.title}
             </span>
             <span className="inline-flex h-[26px] items-center gap-1 rounded-full bg-plum pr-2.5 pl-2 text-[13px] font-bold text-white">
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
+              <CheckIcon size={12} />
               확정
             </span>
           </div>

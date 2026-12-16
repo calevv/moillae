@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { toast } from "@/stores/useToastStore";
 import { getInstallContext } from "@/utils/device";
+import XIcon from "@/components/icons/XIcon";
 
 // 이 기기에서만 기억하면 되는 값이라 localStorage에 저장해요
 // (설치는 기기마다 하는 거라, 휴대폰에서 닫아도 태블릿에는 보여야 해요)
@@ -85,19 +86,7 @@ export default function InstallBanner() {
           aria-label="설치 안내 닫기"
           className="-mt-2 flex size-11 shrink-0 items-center justify-center text-subtext"
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <XIcon size={20} strokeWidth={2} />
         </button>
       </div>
       <div className="mt-0.5 flex items-center gap-1">

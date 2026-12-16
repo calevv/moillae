@@ -5,6 +5,9 @@ import { useGroup } from "@/stores/selectors";
 import { useAppStore } from "@/stores/useAppStore";
 import { useHolidays } from "@/hooks/useHolidays";
 import { toast } from "@/stores/useToastStore";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
+import PlusIcon from "@/components/icons/PlusIcon";
+import TrashIcon from "@/components/icons/TrashIcon";
 
 // 입력 중인 후보 한 개
 type Draft = { key: string; date: string; time: string };
@@ -96,19 +99,7 @@ function CreatePollPage() {
           aria-label="닫고 뒤로 가기"
           className="-ml-2.5 flex size-11 items-center justify-center"
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
+          <ChevronLeftIcon />
         </Link>
 
         <div className="flex flex-col gap-1.5">
@@ -158,19 +149,7 @@ function CreatePollPage() {
                       aria-label={`후보 ${index + 1} 삭제`}
                       className="flex size-11 items-center justify-center text-subtext"
                     >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5" />
-                      </svg>
+                      <TrashIcon size={20} />
                     </button>
                   )}
                 </div>
@@ -226,18 +205,7 @@ function CreatePollPage() {
             onClick={addDraft}
             className="flex h-[52px] items-center justify-center gap-2 rounded-[20px] border-[1.5px] border-dashed border-muted-line bg-white text-base font-bold"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M12 5v14M5 12h14" />
-            </svg>
+            <PlusIcon size={18} />
             후보 추가
           </button>
           <p className="text-[13px] text-faint">

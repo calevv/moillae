@@ -10,23 +10,10 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useMyGroups } from "@/hooks/useMyGroups";
 import { useMemberMap, usePolls } from "@/stores/selectors";
 import PageContainer from "@/components/PageContainer";
-
-function PlusIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
+import CheckSquareIcon from "@/components/icons/CheckSquareIcon";
+import ChevronRightIcon from "@/components/icons/ChevronRightIcon";
+import Logo from "@/components/Logo";
+import PlusIcon from "@/components/icons/PlusIcon";
 
 function HomePage() {
   const currentUserId = useCurrentUser();
@@ -59,21 +46,7 @@ function HomePage() {
           {/* 모바일 헤더: PC에서는 로고가 왼쪽 메뉴에, 종은 PC 헤더에 있어요 */}
           <div className="flex h-11 items-center justify-between md:hidden">
             <div className="flex items-center gap-2">
-              <svg
-                width="32"
-                height="26"
-                viewBox="0 0 40 32"
-                aria-hidden="true"
-              >
-                <circle cx="14" cy="16" r="13" className="fill-coral" />
-                <circle
-                  cx="26"
-                  cy="16"
-                  r="13"
-                  className="fill-plum"
-                  fillOpacity="0.88"
-                />
-              </svg>
+              <Logo width={32} height={26} />
               <span className="text-xl font-extrabold tracking-tight">
                 모일래
               </span>
@@ -93,16 +66,7 @@ function HomePage() {
                 className="flex size-[200px] items-center justify-center rounded-full bg-peach"
                 aria-hidden="true"
               >
-                <svg width="120" height="96" viewBox="0 0 40 32">
-                  <circle cx="14" cy="16" r="13" className="fill-coral" />
-                  <circle
-                    cx="26"
-                    cy="16"
-                    r="13"
-                    className="fill-plum"
-                    fillOpacity="0.88"
-                  />
-                </svg>
+                <Logo width={120} height={96} />
               </div>
               <div className="flex flex-col items-center gap-2 text-center">
                 <h2 className="text-[22px] font-extrabold tracking-tight">
@@ -120,7 +84,7 @@ function HomePage() {
                 to="/groups/new"
                 className="flex h-[54px] items-center gap-2 rounded-full bg-coral px-8 text-[17px] font-bold"
               >
-                <PlusIcon />첫 그룹 만들기
+                <PlusIcon size={20} />첫 그룹 만들기
               </Link>
             </div>
           ) : (
@@ -131,36 +95,11 @@ function HomePage() {
                   to={`/groups/${firstPending.groupId}/polls/${firstPending.id}`}
                   className="flex min-h-11 items-center gap-3 rounded-[20px] bg-peach px-4 py-3.5 xl:hidden"
                 >
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="4" y="4" width="16" height="16" rx="4" />
-                    <path d="M8.5 12.2l2.4 2.4 4.6-5" />
-                  </svg>
+                  <CheckSquareIcon size={22} />
                   <span className="flex-1 text-[15px] font-bold">
                     응답이 필요한 모임이 {pendingPolls.length}개 있어요
                   </span>
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M9 5l7 7-7 7" />
-                  </svg>
+                  <ChevronRightIcon size={20} />
                 </Link>
               )}
 
@@ -233,7 +172,7 @@ function HomePage() {
             to="/groups/new"
             className="flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-coral text-[17px] font-bold"
           >
-            <PlusIcon />
+            <PlusIcon size={20} />
             그룹 만들기
           </Link>
         </div>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useAppStore } from "@/stores/useAppStore";
 import { toast } from "@/stores/useToastStore";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
 
 const MAX_NAME = 20;
 
@@ -47,19 +48,7 @@ function CreateGroupPage() {
           aria-label="닫고 뒤로 가기"
           className="-ml-2.5 flex size-11 items-center justify-center"
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
+          <ChevronLeftIcon />
         </Link>
 
         <div className="flex flex-col gap-1.5">

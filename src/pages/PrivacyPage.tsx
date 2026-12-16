@@ -21,6 +21,8 @@ import type {
   PrivacyListItem,
   PrivacyTable,
 } from "@/types/privacy";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
+import ChevronRightIcon from "@/components/icons/ChevronRightIcon";
 
 function PrivacyPage() {
   const { version: slug } = useParams();
@@ -82,19 +84,7 @@ function PrivacyPage() {
         aria-label="뒤로 가기"
         className="-ml-2.5 flex size-11 items-center justify-center"
       >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
+        <ChevronLeftIcon />
       </button>
 
       {/* 제목 */}
@@ -247,20 +237,10 @@ function PrivacyPage() {
                       {getAppliedPeriod(v, today)}
                     </span>
                   </span>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+                  <ChevronRightIcon
+                    size={18}
                     className="shrink-0 text-subtext"
-                  >
-                    <path d="M9 5l7 7-7 7" />
-                  </svg>
+                  />
                 </Link>
               </li>
             ))}

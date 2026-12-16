@@ -23,19 +23,7 @@ export default function BottomNav() {
             <span
               className={`flex h-[30px] w-14 items-center justify-center rounded-full ${active ? "bg-peach" : ""}`}
             >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                {item.icon}
-              </svg>
+              <item.Icon size={22} />
             </span>
             {item.label}
           </Link>

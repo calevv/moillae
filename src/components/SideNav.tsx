@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router";
 import { NAV_ITEMS } from "@/layouts/navItems";
 import { useMyGroups } from "@/hooks/useMyGroups";
 import { getAvatarColor } from "@/utils/avatarColor";
+import Logo from "@/components/Logo";
 
 // PC 왼쪽 메뉴: 768~1279px는 아이콘만(레일), 1280px부터 글자까지(넓은 사이드바)
 export default function SideNav() {
@@ -16,16 +17,7 @@ export default function SideNav() {
         aria-label="모일래 홈"
         className="flex h-11 items-center justify-center gap-2 xl:justify-start xl:px-2"
       >
-        <svg width="32" height="26" viewBox="0 0 40 32" aria-hidden="true">
-          <circle cx="14" cy="16" r="13" className="fill-coral" />
-          <circle
-            cx="26"
-            cy="16"
-            r="13"
-            className="fill-plum"
-            fillOpacity="0.88"
-          />
-        </svg>
+        <Logo width={32} height={26} />
         <span className="hidden text-xl font-extrabold tracking-tight xl:inline">
           모일래
         </span>
@@ -46,20 +38,7 @@ export default function SideNav() {
                   : "font-medium text-subtext"
               }`}
             >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                {item.icon}
-              </svg>
+              <item.Icon size={22} className="shrink-0" />
               <span className="hidden xl:inline">{item.label}</span>
             </Link>
           );

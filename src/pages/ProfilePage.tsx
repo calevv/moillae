@@ -9,6 +9,8 @@ import PushSetting from "@/components/PushSetting";
 import { useGroups, useMemberMap } from "@/stores/selectors";
 import PageContainer from "@/components/PageContainer";
 import PageHeader from "@/components/PageHeader";
+import ChevronRightIcon from "@/components/icons/ChevronRightIcon";
+import Logo from "@/components/Logo";
 
 const MAX_NAME = 20;
 
@@ -141,16 +143,7 @@ function ProfilePage() {
         {/* 머리 (모바일). PC에서는 로고가 왼쪽 메뉴에, 제목은 PC 헤더에 있어요 */}
         <div className="flex flex-col gap-5 md:hidden">
           <div className="flex h-11 items-center gap-2">
-            <svg width="32" height="26" viewBox="0 0 40 32" aria-hidden="true">
-              <circle cx="14" cy="16" r="13" className="fill-coral" />
-              <circle
-                cx="26"
-                cy="16"
-                r="13"
-                className="fill-plum"
-                fillOpacity="0.88"
-              />
-            </svg>
+            <Logo width={32} height={26} />
             <span className="text-xl font-extrabold tracking-tight">
               모일래
             </span>
@@ -283,20 +276,7 @@ function ProfilePage() {
                 className="flex h-14 items-center justify-between border-b border-line text-base font-medium"
               >
                 앱으로 설치하기
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="text-subtext"
-                >
-                  <path d="M9 5l7 7-7 7" />
-                </svg>
+                <ChevronRightIcon size={18} className="text-subtext" />
               </Link>
             )}
             <Link
@@ -304,20 +284,7 @@ function ProfilePage() {
               className="flex h-14 items-center justify-between border-b border-line text-base font-medium"
             >
               개인정보 처리방침
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="text-subtext"
-              >
-                <path d="M9 5l7 7-7 7" />
-              </svg>
+              <ChevronRightIcon size={18} className="text-subtext" />
             </Link>
             {/* PC: 꽉 찬 버튼 대신 글자만큼, 다른 PC 버튼과 같은 44px */}
             <button

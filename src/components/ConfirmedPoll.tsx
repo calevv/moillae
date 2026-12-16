@@ -9,6 +9,8 @@ import { formatDate, formatDateLong, formatTime } from "@/utils/date";
 import { countYes } from "@/utils/poll";
 import { useHolidays } from "@/hooks/useHolidays";
 import PageContainer from "@/components/PageContainer";
+import CheckIcon from "@/components/icons/CheckIcon";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
 
 type MemberResponsesProps = {
   titleId: string; // 본문과 패널에 두 번 그려져서 id를 따로 받아요
@@ -63,19 +65,7 @@ export default function ConfirmedPoll({ poll }: { poll: Poll }) {
   // 모바일 상단과 PC 헤더에 같이 써요
   const doneBadge = (
     <span className="inline-flex h-7 items-center gap-1 rounded-full bg-plum pr-3 pl-2.5 text-[13px] font-bold text-white">
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M5 12.5l4.5 4.5L19 7.5" />
-      </svg>
+      <CheckIcon size={12} />
       확정 완료
     </span>
   );
@@ -117,19 +107,7 @@ export default function ConfirmedPoll({ poll }: { poll: Poll }) {
               aria-label="뒤로 가기"
               className="-ml-2.5 flex size-11 items-center justify-center"
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M15 5l-7 7 7 7" />
-              </svg>
+              <ChevronLeftIcon />
             </Link>
             {doneBadge}
           </div>
@@ -148,20 +126,7 @@ export default function ConfirmedPoll({ poll }: { poll: Poll }) {
           <section className="flex flex-col gap-3.5 rounded-[28px] bg-coral px-5 py-[22px]">
             <span className="inline-flex items-center gap-1.5 text-sm font-bold">
               <span className="inline-flex size-[22px] items-center justify-center rounded-full bg-plum">
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-white"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
+                <CheckIcon size={12} className="text-white" />
               </span>
               확정된 시간
             </span>

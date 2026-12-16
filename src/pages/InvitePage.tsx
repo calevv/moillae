@@ -8,6 +8,7 @@ import {
 import { useAppStore } from "@/stores/useAppStore";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { withNext } from "@/utils/next";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
 
 type PreviewResult =
   | { kind: "ready"; preview: InvitePreview }
@@ -91,19 +92,7 @@ function InvitePage() {
         aria-label="처음으로"
         className="-ml-2.5 flex size-11 items-center justify-center"
       >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
+        <ChevronLeftIcon />
       </Link>
 
       {current === null && (

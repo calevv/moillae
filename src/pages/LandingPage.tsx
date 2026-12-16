@@ -1,20 +1,12 @@
 import RotatingCards from "@/components/RotatingCards";
 import { Link } from "react-router";
+import Logo from "@/components/Logo";
 
 function LandingPage() {
   return (
     <div className="mx-auto flex min-h-screen max-w-[390px] flex-col gap-7 bg-white px-6 pt-14 pb-10 text-plum">
       <div className="flex items-center gap-2.5">
-        <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true">
-          <circle cx="14" cy="16" r="13" className="fill-coral" />
-          <circle
-            cx="26"
-            cy="16"
-            r="13"
-            className="fill-plum"
-            fillOpacity="0.88"
-          />
-        </svg>
+        <Logo />
         <span className="text-2xl font-extrabold tracking-tight">모일래</span>
       </div>
 
