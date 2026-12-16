@@ -77,6 +77,17 @@ export default function PushSetting() {
       // "default"(창을 그냥 닫음)면 그대로 꺼진 상태
     } catch (e) {
       console.error(e);
+      // 개발 서버(npm run dev)에는 서비스 워커가 없어서 알림을 켤 수 없어요
+      if (
+        import.meta.env.DEV &&
+        e instanceof Error &&
+        e.message === "no_service_worker"
+      ) {
+        toast.error(
+          "개발 서버에서는 알림을 켤 수 없어요. npm run build 후 npm run preview에서 확인해 주세요.",
+        );
+        return;
+      }
       toast.error("알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요.");
     } finally {
       setBusy(false);
