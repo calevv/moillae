@@ -1,6 +1,7 @@
 // 모일래 공휴일: 연도를 받아서 그해 공휴일을 돌려줘요
 // DB에 저장된 게 있으면 그걸, 없거나 오래됐으면 공공데이터 API에서 받아서 저장한 뒤 돌려줘요
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { getSecretKey } from "../_shared/secretKey.ts";
 
 const API_URL =
   "https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo";
@@ -37,20 +38,6 @@ function json(data: unknown, status = 200) {
 function toDateKey(locdate: number): string {
   const s = String(locdate);
   return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
-}
-
-// 관리자 키 (새 키 방식이 있으면 그걸, 없으면 예전 service_role 키)
-function getSecretKey(): string | undefined {
-  const keys = Deno.env.get("SUPABASE_SECRET_KEYS");
-  if (keys) {
-    try {
-      const key = JSON.parse(keys).default;
-      if (key) return key;
-    } catch {
-      // 모양이 이상하면 아래 예전 키로
-    }
-  }
-  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 }
 
 // 공공데이터 API에서 그해 공휴일 받기. 실패하면 null
