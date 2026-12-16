@@ -17,6 +17,8 @@ import {
 import { formatDateLong } from "@/utils/date";
 import { useHolidays } from "@/hooks/useHolidays";
 import PageContainer from "@/components/PageContainer";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
+import ChevronRightIcon from "@/components/icons/ChevronRightIcon";
 
 // PC 날짜 칸에 이름으로 보여 줄 일정 수. 넘으면 +N
 const MAX_CELL_EVENTS = 2;
@@ -65,19 +67,7 @@ function MonthNav({
         onClick={() => onMove(-1)}
         className="flex size-11 items-center justify-center"
       >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
+        <ChevronLeftIcon size={22} />
       </button>
       <button
         type="button"
@@ -85,19 +75,7 @@ function MonthNav({
         onClick={() => onMove(1)}
         className="flex size-11 items-center justify-center"
       >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M9 5l7 7-7 7" />
-        </svg>
+        <ChevronRightIcon size={22} />
       </button>
     </div>
   );

@@ -1,4 +1,7 @@
 import type { VoteResponse } from "@/types/poll";
+import CheckIcon from "@/components/icons/CheckIcon";
+import MinusIcon from "@/components/icons/MinusIcon";
+import XIcon from "@/components/icons/XIcon";
 
 export default function ResponseStatus({ status }: { status: VoteResponse }) {
   const circle =
@@ -8,20 +11,7 @@ export default function ResponseStatus({ status }: { status: VoteResponse }) {
     return (
       <span className="inline-flex items-center gap-1.5 text-sm font-bold">
         <span className={`${circle} bg-coral`}>
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-plum"
-            aria-hidden="true"
-          >
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
+          <CheckIcon size={12} className="text-plum" />
         </span>
         가능
       </span>
@@ -31,19 +21,7 @@ export default function ResponseStatus({ status }: { status: VoteResponse }) {
     return (
       <span className="inline-flex items-center gap-1.5 text-sm font-bold">
         <span className={`${circle} bg-plum`}>
-          <svg
-            width="10"
-            height="10"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4"
-            strokeLinecap="round"
-            className="text-white"
-            aria-hidden="true"
-          >
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <XIcon size={10} className="text-white" />
         </span>
         불가능
       </span>
@@ -54,18 +32,7 @@ export default function ResponseStatus({ status }: { status: VoteResponse }) {
       <span
         className={`${circle} border-2 border-dashed border-faint bg-white`}
       >
-        <svg
-          width="8"
-          height="8"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14" />
-        </svg>
+        <MinusIcon size={8} />
       </span>
       미응답
     </span>

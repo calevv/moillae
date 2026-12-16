@@ -12,6 +12,8 @@ import { formatDateLong, formatTime } from "@/utils/date";
 import PageHeader from "@/components/PageHeader";
 import PollTable from "@/components/PollTable";
 import PageContainer from "@/components/PageContainer";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
+import ClockIcon from "@/components/icons/ClockIcon";
 
 function PollPage() {
   const { pollId } = useParams();
@@ -113,19 +115,7 @@ function PollView({ poll }: { poll: Poll }) {
             aria-label="뒤로 가기"
             className="-ml-2.5 flex size-11 items-center justify-center"
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
+            <ChevronLeftIcon />
           </Link>
           {isHost && (
             <span className="inline-flex h-7 items-center rounded-full bg-cream px-3 text-[13px] font-bold text-subtext">
@@ -146,20 +136,7 @@ function PollView({ poll }: { poll: Poll }) {
 
         {notResponded.length > 0 && (
           <div className="flex items-center gap-2.5 rounded-2xl bg-cream px-3.5 py-3 text-sm text-subtext">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="8.5" />
-              <path d="M12 7.5V12l3 2" />
-            </svg>
+            <ClockIcon size={20} />
             <span>
               아직 응답하지 않은 멤버가 있어요 ·{" "}
               <b className="text-plum">

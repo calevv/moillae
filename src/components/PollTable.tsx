@@ -3,6 +3,7 @@ import { useHolidays } from "@/hooks/useHolidays";
 import type { Member, TimeOption, VoteResponse } from "@/types/poll";
 import { formatDate, formatTime } from "@/utils/date";
 import { countYes } from "@/utils/poll";
+import CheckIcon from "@/components/icons/CheckIcon";
 
 const MEMBER_COL = 168; // 멤버 칸 폭 (시안)
 const MIN_OPTION_COL = 160; // 후보 칸 최소 폭. 후보가 많으면 이보다 좁아지지 않고 가로로 스크롤
@@ -44,21 +45,7 @@ function MyResponse({ status, optionLabel, onRespond }: MyResponseProps) {
           selected ? selectedStyle : "border-muted-line bg-white text-plum"
         }`}
       >
-        {selected && value === "yes" && (
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
-        )}
+        {selected && value === "yes" && <CheckIcon size={14} strokeWidth={3} />}
         {label}
       </button>
     );

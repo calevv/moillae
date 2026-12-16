@@ -13,6 +13,11 @@ import GroupPanel from "@/components/GroupPanel";
 import PageHeader from "@/components/PageHeader";
 import PageWithPanel from "@/components/PageWithPanel";
 import PageContainer from "@/components/PageContainer";
+import CalendarIcon from "@/components/icons/CalendarIcon";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
+import MoreIcon from "@/components/icons/MoreIcon";
+import PlusIcon from "@/components/icons/PlusIcon";
+import TrashIcon from "@/components/icons/TrashIcon";
 
 const MAX_NAME = 20;
 type Sheet = "menu" | "rename" | null;
@@ -176,18 +181,7 @@ function GroupPage() {
               to={`/groups/${group.id}/polls/new`}
               className="flex h-11 items-center gap-1.5 rounded-full bg-coral px-5 text-[15px] font-bold"
             >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M12 5v14M5 12h14" />
-              </svg>
+              <PlusIcon size={18} />
               {hasPolls ? "새 모임 제안" : "첫 모임 제안하기"}
             </Link>
             <button
@@ -197,17 +191,7 @@ function GroupPage() {
               onClick={() => setSheet("menu")}
               className="flex size-11 items-center justify-center"
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <circle cx="5.5" cy="12" r="1.7" />
-                <circle cx="12" cy="12" r="1.7" />
-                <circle cx="18.5" cy="12" r="1.7" />
-              </svg>
+              <MoreIcon />
             </button>
           </>
         }
@@ -224,19 +208,7 @@ function GroupPage() {
               aria-label="뒤로 가기"
               className="-ml-2.5 flex size-11 items-center justify-center"
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M15 5l-7 7 7 7" />
-              </svg>
+              <ChevronLeftIcon />
             </Link>
             <button
               type="button"
@@ -245,17 +217,7 @@ function GroupPage() {
               onClick={() => setSheet("menu")}
               className="-mr-2.5 flex size-11 items-center justify-center"
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <circle cx="5.5" cy="12" r="1.7" />
-                <circle cx="12" cy="12" r="1.7" />
-                <circle cx="18.5" cy="12" r="1.7" />
-              </svg>
+              <MoreIcon />
             </button>
           </div>
 
@@ -280,18 +242,7 @@ function GroupPage() {
                     className="-ml-2 flex size-11 items-center justify-center rounded-full border-2 border-dashed border-faint bg-peach"
                     aria-hidden="true"
                   >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
+                    <PlusIcon size={18} strokeWidth={2.2} />
                   </span>
                 </div>
                 <div className="flex flex-col gap-0.5">
@@ -361,19 +312,7 @@ function GroupPage() {
                   className="flex size-14 items-center justify-center rounded-full bg-cream"
                   aria-hidden="true"
                 >
-                  <svg
-                    width="26"
-                    height="26"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="4" y="5.5" width="16" height="14" rx="3" />
-                    <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
-                  </svg>
+                  <CalendarIcon size={26} />
                 </span>
                 <span className="text-lg font-extrabold tracking-tight">
                   아직 모임 제안이 없어요
@@ -395,18 +334,7 @@ function GroupPage() {
           to={`/groups/${group.id}/polls/new`}
           className="flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-coral text-[17px] font-bold"
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
+          <PlusIcon size={20} />
           {hasPolls ? "새 모임 제안" : "첫 모임 제안하기"}
         </Link>
       </div>
@@ -455,19 +383,7 @@ function GroupPage() {
                 onClick={() => void handleDelete()}
                 className={`${menuItemClass} border-t border-line text-danger`}
               >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5" />
-                </svg>
+                <TrashIcon size={18} />
                 그룹 삭제
               </button>
             )}

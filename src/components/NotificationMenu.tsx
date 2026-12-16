@@ -5,6 +5,7 @@ import { useNotificationViews, useUnreadCount } from "@/hooks/useNotifications";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useNotificationStore } from "@/stores/useNotificationStore";
 import { toast } from "@/stores/useToastStore";
+import BellIcon from "@/components/icons/BellIcon";
 
 const PREVIEW_COUNT = 5; // 드롭다운에 보여 줄 최근 알림 수
 
@@ -84,19 +85,7 @@ export default function NotificationMenu() {
         onClick={() => setOpen((o) => !o)}
         className="relative flex size-11 items-center justify-center"
       >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4" />
-        </svg>
+        <BellIcon size={22} />
         {unread > 0 && (
           <span
             aria-hidden="true"

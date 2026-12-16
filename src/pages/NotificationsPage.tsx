@@ -7,6 +7,7 @@ import { useNotificationStore } from "@/stores/useNotificationStore";
 import { toast } from "@/stores/useToastStore";
 import PageContainer from "@/components/PageContainer";
 import PageHeader from "@/components/PageHeader";
+import ChevronLeftIcon from "@/components/icons/ChevronLeftIcon";
 
 function NotificationsPage() {
   const authStatus = useAuthStore((s) => s.status);
@@ -89,19 +90,7 @@ function NotificationsPage() {
           aria-label="홈으로"
           className="-ml-2.5 flex size-11 items-center justify-center md:hidden"
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
+          <ChevronLeftIcon />
         </Link>
 
         <div className="mt-2 flex items-center justify-between gap-3 md:hidden">

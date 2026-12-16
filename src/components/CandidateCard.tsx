@@ -2,6 +2,10 @@ import type { Member, TimeOption, VoteResponse } from "@/types/poll";
 import { formatDate, formatTime } from "@/utils/date";
 import { countYes } from "@/utils/poll";
 import { useHolidays } from "@/hooks/useHolidays";
+import CheckIcon from "@/components/icons/CheckIcon";
+import MinusIcon from "@/components/icons/MinusIcon";
+import StarIcon from "@/components/icons/StarIcon";
+import XIcon from "@/components/icons/XIcon";
 
 type CandidateCardProps = {
   option: TimeOption;
@@ -26,57 +30,20 @@ function StatusBadge({ status }: { status: VoteResponse }) {
   if (status === "yes") {
     return (
       <span className={`${base} border-white bg-coral`}>
-        <svg
-          width="11"
-          height="11"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-plum"
-          aria-hidden="true"
-        >
-          <path d="M5 12.5l4.5 4.5L19 7.5" />
-        </svg>
+        <CheckIcon size={11} className="text-plum" />
       </span>
     );
   }
   if (status === "no") {
     return (
       <span className={`${base} border-white bg-plum`}>
-        <svg
-          width="10"
-          height="10"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinecap="round"
-          className="text-white"
-          aria-hidden="true"
-        >
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
+        <XIcon size={10} className="text-white" />
       </span>
     );
   }
   return (
     <span className={`${base} border-dashed border-faint bg-white`}>
-      <svg
-        width="8"
-        height="8"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="4"
-        strokeLinecap="round"
-        className="text-faint"
-        aria-hidden="true"
-      >
-        <path d="M5 12h14" />
-      </svg>
+      <MinusIcon size={8} className="text-faint" />
     </span>
   );
 }
@@ -141,15 +108,7 @@ export default function CandidateCard({
           <div className="mt-1 flex min-h-[26px] flex-wrap gap-1.5">
             {isRecommended && (
               <span className="inline-flex h-[26px] items-center gap-1 rounded-full bg-coral px-2.5 text-[13px] font-bold">
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" />
-                </svg>
+                <StarIcon size={13} />
                 추천
               </span>
             )}

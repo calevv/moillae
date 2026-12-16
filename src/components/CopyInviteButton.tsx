@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { getInviteUrl } from "@/utils/invite";
+import CopyIcon from "@/components/icons/CopyIcon";
+import LinkIcon from "@/components/icons/LinkIcon";
 
 type CopyInviteButtonProps = {
   groupId: string;
@@ -63,34 +65,9 @@ export default function CopyInviteButton({
     >
       {size === "sm" ? (
         // 복사 아이콘 (시안)
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" />
-          <path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" />
-        </svg>
+        <CopyIcon size={18} />
       ) : (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
-        </svg>
+        <LinkIcon size={20} />
       )}
       <span aria-live="polite">
         {/* 작은 버튼은 "복사"만 보여서, 화면 낭독기에는 무엇을 복사하는지 같이 읽어 줘요 */}

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useUnreadCount } from "@/hooks/useNotifications";
+import BellIcon from "@/components/icons/BellIcon";
 
 function NotificationBell() {
   const unread = useUnreadCount();
@@ -10,19 +11,7 @@ function NotificationBell() {
       aria-label={unread > 0 ? `알림, 안 읽은 알림 ${unread}개` : "알림"}
       className="relative -mr-2.5 flex size-11 items-center justify-center"
     >
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4" />
-      </svg>
+      <BellIcon size={22} />
       {unread > 0 && (
         <span
           aria-hidden="true"
