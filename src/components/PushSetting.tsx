@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { savePushSubscription } from "@/api/push";
+import Switch from "@/components/Switch";
 import { toast } from "@/stores/useToastStore";
 import {
   disablePush,
@@ -18,6 +20,7 @@ type State =
 
 const row =
   "flex min-h-14 items-center justify-between gap-3 border-b border-line py-2";
+// "설치 방법" 링크에만 써요. 켜고 끄기는 스위치
 const pillButton =
   "h-11 shrink-0 rounded-full border-[1.5px] border-plum px-[18px] text-sm font-bold disabled:opacity-60";
 
@@ -25,7 +28,9 @@ export default function PushSetting() {
   const [state, setState] = useState<State>("checking");
   const [busy, setBusy] = useState(false);
 
-  // 처음에 이 기기의 상태 확인
+  // 처음에 이 기기의 상태 확인.
+  // 폰에 구독이 있으면 DB에도 다시 저장해서 맞춰요 (폰에는 있는데 DB 줄이 없으면 알림이 안 와요).
+  // 저장까지 성공해야 켜짐, 실패하면 꺼짐으로 보여서 다시 켤 수 있게 해요
   useEffect(() => {
     let ignore = false;
 
@@ -41,7 +46,17 @@ export default function PushSetting() {
       }
       const subscription = await getCurrentSubscription();
       if (ignore) return;
-      setState(subscription ? "on" : "off");
+      if (!subscription || Notification.permission !== "granted") {
+        setState("off");
+        return;
+      }
+      try {
+        await savePushSubscription(subscription);
+        if (!ignore) setState("on");
+      } catch (e) {
+        console.error("알림 구독 다시 저장 실패", e);
+        if (!ignore) setState("off");
+      }
     })();
 
     return () => {
@@ -108,25 +123,23 @@ export default function PushSetting() {
         )}
       </div>
 
-      {state === "off" && (
-        <button
-          type="button"
-          onClick={turnOn}
-          disabled={busy}
-          className={pillButton}
-        >
-          켜기
-        </button>
+      {(state === "on" || state === "off") && (
+        // 누르자마자 켜짐으로 바꾸지 않고, 끝난 결과(권한 허용·저장 성공)로 정해요
+        <Switch
+          checked={state === "on"}
+          onChange={(next) => (next ? turnOn() : turnOff())}
+          label="알림 받기"
+          busy={busy}
+        />
       )}
-      {state === "on" && (
-        <button
-          type="button"
-          onClick={turnOff}
-          disabled={busy}
-          className={pillButton}
-        >
-          끄기
-        </button>
+      {(state === "denied" || state === "unsupported") && (
+        // 지금은 켤 수 없다는 걸 꺼진 스위치로 보여 줘요. 이유는 왼쪽 안내 글
+        <Switch
+          checked={false}
+          onChange={() => {}}
+          label="알림 받기"
+          disabled
+        />
       )}
       {state === "needs-install" && (
         <Link to="/install" className={`${pillButton} flex items-center`}>
