@@ -84,7 +84,7 @@ function ProfilePage() {
       cancelLabel: "취소",
       tone: "strong",
     });
-    if (ok) await signOut(); // RequireAuth가 알아서 로그인 화면으로 보내요
+    if (ok) await signOut(); // RequireAuth가 로그인 화면으로 보내요 (돌아올 곳 없이, 다시 로그인하면 홈)
   }
 
   // 탈퇴하면 생기는 일을 그룹별로 미리 알려 줘요 (DB 함수와 같은 규칙)

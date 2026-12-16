@@ -25,6 +25,8 @@ type AuthState = {
   email: string | null;
   profile: Profile | null;
   suggestedName: string; // onboarding일 때 이름 칸에 미리 채울 값
+  // 직접 로그아웃했는지. 그렇다면 RequireAuth가 돌아올 곳(next) 없이 로그인 화면으로 보내요
+  signedOutByUser: boolean;
   completeOnboarding: (name: string) => Promise<void>;
   cancelOnboarding: () => Promise<void>;
   startAuthListener: () => () => void;
@@ -72,6 +74,7 @@ export const useAuthStore = create<AuthState>()((set, get) => {
           email: session.user.email ?? null,
           profile: null,
           suggestedName: suggestedNameFor(session.user),
+          signedOutByUser: false,
         });
         return;
       }
@@ -81,6 +84,7 @@ export const useAuthStore = create<AuthState>()((set, get) => {
         email: session.user.email ?? null,
         profile,
         suggestedName: "",
+        signedOutByUser: false,
       });
     } catch (error) {
       if (seq !== sessionSeq) return;
@@ -95,6 +99,7 @@ export const useAuthStore = create<AuthState>()((set, get) => {
     email: null,
     profile: null,
     suggestedName: "",
+    signedOutByUser: false,
 
     // 가입 마무리 화면에서 확인을 마치면 프로필을 만들고 로그인 상태로 (= 가입 완료)
     completeOnboarding: async (name) => {
@@ -143,6 +148,8 @@ export const useAuthStore = create<AuthState>()((set, get) => {
       }
     },
     signOut: async () => {
+      // 로그아웃 상태가 되기 전에 표시해 둬야 RequireAuth가 바로 읽을 수 있어요
+      set({ signedOutByUser: true });
       // 이 기기와 내 계정의 푸시 연결만 끊기 (사서함은 다음 로그인 때 다시 씀)
       if (get().status === "signedIn") {
         await detachPush().catch((e: unknown) =>
@@ -185,6 +192,7 @@ export const useAuthStore = create<AuthState>()((set, get) => {
         userId: CURRENT_USER_ID,
         email: null,
         profile: null,
+        signedOutByUser: false,
       }),
   };
 });
