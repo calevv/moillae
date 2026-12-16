@@ -1,1 +1,5 @@
 src/types/database.ts
+
+package-lock.json
+
+supabase/.temp

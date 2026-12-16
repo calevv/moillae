@@ -30,8 +30,7 @@ function RootLayout() {
     const app = useAppStore.getState();
     if (status === "signedIn") void app.loadFromServer();
     else if (status === "demo") app.loadDemo();
-    else if (status === "signedOut" || status === "onboarding")
-      app.resetData();
+    else if (status === "signedOut" || status === "onboarding") app.resetData();
   }, [status, userId]);
 
   // 로그인한 동안 DB 변경을 구독해서 친구의 투표 등을 바로 반영
