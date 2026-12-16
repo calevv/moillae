@@ -76,8 +76,8 @@ function ForgotPasswordPage() {
           <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed text-subtext">
             <li>메일이 안 보이면 스팸함도 확인해 주세요.</li>
             <li>
-              구글로 가입했다면 비밀번호 없이 로그인 화면에서 구글로 로그인할
-              수 있어요.
+              구글로 가입했다면 비밀번호 없이 로그인 화면에서 구글로 로그인할 수
+              있어요.
             </li>
           </ul>
 

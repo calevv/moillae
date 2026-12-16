@@ -11,12 +11,7 @@ import {
 } from "@/utils/push";
 
 type State =
-  | "checking"
-  | "on"
-  | "off"
-  | "denied"
-  | "needs-install"
-  | "unsupported";
+  "checking" | "on" | "off" | "denied" | "needs-install" | "unsupported";
 
 const row =
   "flex min-h-14 items-center justify-between gap-3 border-b border-line py-2";

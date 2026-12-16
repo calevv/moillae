@@ -393,8 +393,16 @@ export const privacyV1_0: PrivacyVersion = {
           caption: "권익침해 구제 기관",
           head: ["기관", "연락처", "하는 일"],
           rows: [
-            ["개인정보분쟁조정위원회", "1833-6972, www.kopico.go.kr", "분쟁조정 신청"],
-            ["개인정보침해신고센터", "118, privacy.kisa.or.kr", "침해 신고, 상담"],
+            [
+              "개인정보분쟁조정위원회",
+              "1833-6972, www.kopico.go.kr",
+              "분쟁조정 신청",
+            ],
+            [
+              "개인정보침해신고센터",
+              "118, privacy.kisa.or.kr",
+              "침해 신고, 상담",
+            ],
             ["대검찰청", "1301, www.spo.go.kr", "형사 고소·고발"],
             ["경찰청", "182, ecrm.police.go.kr", "형사 고소·고발"],
           ],
