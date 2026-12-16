@@ -1,5 +1,6 @@
 // 모일래 푸시 보내기: notifications에 줄이 생기면 Database Webhook이 이 함수를 불러요
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { getSecretKey } from "../_shared/secretKey.ts";
 import webpush from "npm:web-push@3.6.7";
 
 type NotificationRow = {
@@ -28,20 +29,6 @@ function json(data: unknown, status = 200) {
     status,
     headers: { "Content-Type": "application/json" },
   });
-}
-
-// 관리자 키 (새 키 방식이 있으면 그걸, 없으면 예전 service_role 키)
-function getSecretKey(): string | undefined {
-  const keys = Deno.env.get("SUPABASE_SECRET_KEYS");
-  if (keys) {
-    try {
-      const key = JSON.parse(keys).default;
-      if (key) return key;
-    } catch {
-      // 아래 예전 키로
-    }
-  }
-  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 }
 
 // "12월 20일 (일) 오후 6:00" (한국 시간)
