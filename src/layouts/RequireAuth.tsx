@@ -5,12 +5,15 @@ import { withNext } from "@/utils/next";
 
 function RequireAuth() {
   const status = useAuthStore((s) => s.status);
+  const signedOutByUser = useAuthStore((s) => s.signedOutByUser);
   const dataStatus = useAppStore((s) => s.dataStatus);
   const loadFromServer = useAppStore((s) => s.loadFromServer);
   const location = useLocation();
 
   if (status === "signedOut") {
-    // 돌아올 곳을 주소에 담아서 로그인 화면으로
+    // 직접 로그아웃했으면 돌아올 곳 없이 로그인 화면으로 (다시 로그인하면 홈)
+    if (signedOutByUser) return <Navigate to="/login" replace />;
+    // 로그인이 필요한 화면에 들어온 거면 돌아올 곳을 주소에 담아서 로그인 화면으로
     return (
       <Navigate
         to={withNext("/login", location.pathname + location.search)}
