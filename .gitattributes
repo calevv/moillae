@@ -1,0 +1,5 @@
+# 줄 끝을 LF로 통일 (Windows에서 저장해도 저장소에는 LF로)
+* text=auto eol=lf
+
+# 이미지는 글자가 아니라서 바꾸지 않기
+*.png binary
