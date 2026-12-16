@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useAppStore } from "@/stores/useAppStore";
 import { useNotificationStore } from "@/stores/useNotificationStore";
 import {
@@ -19,6 +19,24 @@ export function useNotificationViews(): NotificationView[] {
         .filter((v): v is NotificationView => v !== null),
     [items, groups, polls],
   );
+}
+
+// 투표 화면을 보고 있으면 그 투표의 안 읽은 알림을 읽음으로 (푸시를 눌러 들어온 경우 포함).
+// 알림이 늦게 불러와지거나 보는 중에 새 알림이 와도 다시 처리되게, 안 읽은 id 목록이 바뀔 때마다 실행해요
+export function useMarkPollNotificationsRead(pollId: string | undefined) {
+  const unreadKey = useNotificationStore((s) =>
+    pollId
+      ? s.items
+          .filter((n) => n.pollId === pollId && !n.readAt)
+          .map((n) => n.id)
+          .join(",")
+      : "",
+  );
+
+  useEffect(() => {
+    if (!pollId || !unreadKey) return;
+    void useNotificationStore.getState().markReadByPoll(pollId);
+  }, [pollId, unreadKey]);
 }
 
 // 숨겨진 알림은 세지 않도록, 보이는 목록 기준으로 세요

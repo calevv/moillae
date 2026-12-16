@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router";
 import CandidateCard from "@/components/CandidateCard";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useMarkPollNotificationsRead } from "@/hooks/useNotifications";
 import { useGroup, useGroupMembers, usePoll } from "@/stores/selectors";
 import { useAppStore } from "@/stores/useAppStore";
 import type { Poll } from "@/types/poll";
@@ -18,6 +19,7 @@ import ClockIcon from "@/components/icons/ClockIcon";
 function PollPage() {
   const { pollId } = useParams();
   const poll = usePoll(pollId);
+  useMarkPollNotificationsRead(poll?.id);
 
   if (!poll) {
     return <p className="p-5 text-plum">투표를 찾을 수 없어요.</p>;

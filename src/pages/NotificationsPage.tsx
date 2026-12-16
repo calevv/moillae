@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import NotificationList from "@/components/NotificationList";
 import { useNotificationViews } from "@/hooks/useNotifications";
 import { useAuthStore } from "@/stores/useAuthStore";
+import { confirmDialog } from "@/stores/useConfirmStore";
 import { useNotificationStore } from "@/stores/useNotificationStore";
 import { toast } from "@/stores/useToastStore";
 import PageContainer from "@/components/PageContainer";
@@ -15,14 +16,33 @@ function NotificationsPage() {
   const load = useNotificationStore((s) => s.load);
   const markRead = useNotificationStore((s) => s.markRead);
   const markAllRead = useNotificationStore((s) => s.markAllRead);
+  const deleteRead = useNotificationStore((s) => s.deleteRead);
   const views = useNotificationViews();
   const unreadCount = views.filter((v) => !v.readAt).length;
+  const readCount = views.length - unreadCount;
 
   async function handleMarkAllRead() {
     try {
       await markAllRead();
     } catch {
       toast.error("읽음 처리를 하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    }
+  }
+
+  async function handleDeleteRead() {
+    const ok = await confirmDialog({
+      title: "읽은 알림을 모두 지울까요?",
+      description: "지운 알림은 되돌릴 수 없어요.",
+      confirmLabel: "지우기",
+      cancelLabel: "취소",
+      tone: "danger",
+    });
+    if (!ok) return;
+    try {
+      await deleteRead();
+      toast.success("읽은 알림을 지웠어요.");
+    } catch {
+      toast.error("알림을 지우지 못했어요. 잠시 후 다시 시도해 주세요.");
     }
   }
 
@@ -63,15 +83,28 @@ function NotificationsPage() {
     );
   }
 
-  // "모두 읽음": 모바일은 제목 옆, PC는 헤더 오른쪽. 같은 버튼을 두 곳에 그려요
-  const markAllButton = unreadCount > 0 && (
-    <button
-      type="button"
-      onClick={() => void handleMarkAllRead()}
-      className="min-h-11 px-2 text-sm font-bold text-subtext"
-    >
-      모두 읽음
-    </button>
+  // "모두 읽음", "읽은 알림 지우기": 모바일은 제목 옆, PC는 헤더 오른쪽. 같은 버튼을 두 곳에 그려요
+  const actions = (unreadCount > 0 || readCount > 0) && (
+    <div className="flex items-center">
+      {unreadCount > 0 && (
+        <button
+          type="button"
+          onClick={() => void handleMarkAllRead()}
+          className="min-h-11 px-2 text-sm font-bold text-subtext"
+        >
+          모두 읽음
+        </button>
+      )}
+      {readCount > 0 && (
+        <button
+          type="button"
+          onClick={() => void handleDeleteRead()}
+          className="min-h-11 px-2 text-sm font-bold text-subtext"
+        >
+          읽은 알림 지우기
+        </button>
+      )}
+    </div>
   );
 
   return (
@@ -79,7 +112,7 @@ function NotificationsPage() {
       <PageHeader
         title="알림"
         meta={unreadCount > 0 ? `안 읽은 알림 ${unreadCount}개` : undefined}
-        actions={markAllButton}
+        actions={actions}
       />
 
       {/* PC: 글 목록이라 본문은 640px(+좌우 여백)까지만. 폭은 PageContainer narrow가 정해요 */}
@@ -97,7 +130,7 @@ function NotificationsPage() {
           <h1 className="text-[30px] leading-tight font-extrabold tracking-tight">
             알림
           </h1>
-          {markAllButton}
+          {actions}
         </div>
         {unreadCount > 0 && (
           <p className="mt-1 text-sm text-subtext md:hidden">
