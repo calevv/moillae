@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
-import { fetchNotifications, saveReadAt } from "@/api/notifications";
+import {
+  deleteReadNotifications,
+  fetchNotifications,
+  saveReadAt,
+} from "@/api/notifications";
 import type { AppNotification } from "@/types/notification";
 
 type LoadStatus = "idle" | "loading" | "ready" | "error";
@@ -12,6 +16,8 @@ type NotificationState = {
   add: (notification: AppNotification) => void;
   markRead: (id: string) => Promise<void>;
   markAllRead: () => Promise<void>;
+  markReadByPoll: (pollId: string) => Promise<void>;
+  deleteRead: () => Promise<void>;
   clear: () => void;
 };
 
@@ -96,6 +102,39 @@ export const useNotificationStore = create<NotificationState>()(
           await saveReadAt(unreadIds, readAt);
         } catch (error) {
           set((s) => ({ items: setReadAt(s.items, ids, null) }));
+          throw error; // 화면에서 토스트로 알려요
+        }
+      },
+
+      // 투표 화면을 열면 그 투표의 안 읽은 알림을 읽음으로.
+      // 실패해도 되돌리지 않아요: 되돌리면 "안 읽음"이 다시 생겨 화면이 또 부르는 반복이 생겨요.
+      // 서버에는 안 읽음으로 남아서 다음에 불러올 때 다시 보이고, 그때 다시 시도돼요
+      markReadByPoll: async (pollId) => {
+        const unreadIds = get()
+          .items.filter((n) => n.pollId === pollId && !n.readAt)
+          .map((n) => n.id);
+        if (unreadIds.length === 0) return;
+
+        const ids = new Set<string>(unreadIds);
+        const readAt = new Date().toISOString();
+        set((s) => ({ items: setReadAt(s.items, ids, readAt) }));
+        try {
+          await saveReadAt(unreadIds, readAt);
+        } catch (error) {
+          console.error(error);
+        }
+      },
+
+      // 읽은 알림 지우기: 화면에서 먼저 빼고, 실패하면 서버에서 다시 불러와 맞춰요
+      deleteRead: async () => {
+        if (!get().items.some((n) => n.readAt)) return;
+
+        set((s) => ({ items: s.items.filter((n) => !n.readAt) }));
+        try {
+          const deleted = await deleteReadNotifications();
+          if (deleted === 0) throw new Error("no_rows_deleted");
+        } catch (error) {
+          await get().load();
           throw error; // 화면에서 토스트로 알려요
         }
       },
