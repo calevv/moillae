@@ -79,9 +79,16 @@ async function fetchFromApi(
   const raw = items && typeof items === "object" ? items.item : undefined;
   const list = raw === undefined ? [] : Array.isArray(raw) ? raw : [raw];
 
-  return list
+  const holidays = list
     .filter((i) => i.isHoliday === "Y")
     .map((i) => ({ date: toDateKey(i.locdate), name: i.dateName }));
+
+  // 한 해에 공휴일이 0개일 리 없어요. 빈 목록을 저장하면 기존 값이 지워지니 실패로 봐요
+  if (holidays.length === 0) {
+    console.error("upstream_empty", year);
+    return null;
+  }
+  return holidays;
 }
 
 Deno.serve(async (req) => {
